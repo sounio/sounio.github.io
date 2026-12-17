@@ -1,2221 +1,432 @@
-<!DOCTYPE html>
-
-
-
-  
-
-
-<html class="theme-next gemini use-motion" lang="zh-Hans">
-<head>
-  <meta charset="UTF-8"/>
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
-<meta name="theme-color" content="#222">
-
-
-
-
-
-
-
-
-
-<meta http-equiv="Cache-Control" content="no-transform" />
-<meta http-equiv="Cache-Control" content="no-siteapp" />
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-  
-  
-  <link href="/lib/fancybox/source/jquery.fancybox.css?v=2.1.5" rel="stylesheet" type="text/css" />
-
-
-
-
-
-
-
-<link href="/lib/font-awesome/css/font-awesome.min.css?v=4.6.2" rel="stylesheet" type="text/css" />
-
-<link href="/css/main.css?v=5.1.4" rel="stylesheet" type="text/css" />
-
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png?v=5.1.4">
-
-
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32x32-next.png?v=5.1.4">
-
-
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon-16x16-next.png?v=5.1.4">
-
-
-  <link rel="mask-icon" href="/images/logo.svg?v=5.1.4" color="#222">
-
-
-
-
-
-  <meta name="keywords" content="Hexo, NexT" />
-
-
-
-
-
-
-
-
-
-
-<meta name="description" content="一个记录学习的博客">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Sounio">
-<meta property="og:url" content="https://sounio.github.io/index.html">
-<meta property="og:site_name" content="Sounio">
-<meta property="og:description" content="一个记录学习的博客">
-<meta property="og:locale">
-<meta property="article:author" content="sounio">
-<meta name="twitter:card" content="summary">
-
-
-
-<script type="text/javascript" id="hexo.configurations">
-  var NexT = window.NexT || {};
-  var CONFIG = {
-    root: '',
-    scheme: 'Gemini',
-    version: '5.1.4',
-    sidebar: {"position":"left","display":"post","offset":12,"b2t":false,"scrollpercent":false,"onmobile":false},
-    fancybox: true,
-    tabs: true,
-    motion: {"enable":true,"async":false,"transition":{"post_block":"fadeIn","post_header":"slideDownIn","post_body":"slideDownIn","coll_header":"slideLeftIn","sidebar":"slideUpIn"}},
-    duoshuo: {
-      userId: '0',
-      author: '博主'
-    },
-    algolia: {
-      applicationID: '',
-      apiKey: '',
-      indexName: '',
-      hits: {"per_page":10},
-      labels: {"input_placeholder":"Search for Posts","hits_empty":"We didn't find any results for the search: ${query}","hits_stats":"${hits} results found in ${time} ms"}
-    }
-  };
-</script>
-
-
-
-  <link rel="canonical" href="https://sounio.github.io/"/>
-
-
-
-
-
-  <title>Sounio</title>
-  
-
-
-
-
-
-
-
-
-<meta name="generator" content="Hexo 6.3.0"></head>
-
-<body itemscope itemtype="http://schema.org/WebPage" lang="zh-Hans">
-
-  
-  
-    
-  
-
-  <div class="container sidebar-position-left 
-  page-home">
-    <div class="headband"></div>
-
-    <header id="header" class="header" itemscope itemtype="http://schema.org/WPHeader">
-      <div class="header-inner"><div class="site-brand-wrapper">
-  <div class="site-meta ">
-    
-
-    <div class="custom-logo-site-title">
-      <a href="/"  class="brand" rel="start">
-        <span class="logo-line-before"><i></i></span>
-        <span class="site-title">Sounio</span>
-        <span class="logo-line-after"><i></i></span>
-      </a>
-    </div>
-      
-        <p class="site-subtitle"></p>
-      
-  </div>
-
-  <div class="site-nav-toggle">
-    <button>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-      <span class="btn-bar"></span>
-    </button>
-  </div>
-</div>
-
-<nav class="site-nav">
-  
-
-  
-    <ul id="menu" class="menu">
-      
-        
-        <li class="menu-item menu-item-home">
-          <a href="/%20" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-home"></i> <br />
-            
-            首页
-          </a>
-        </li>
-      
-        
-        <li class="menu-item menu-item-archives">
-          <a href="/archives/%20" rel="section">
-            
-              <i class="menu-item-icon fa fa-fw fa-archive"></i> <br />
-            
-            归档
-          </a>
-        </li>
-      
-
-      
-        <li class="menu-item menu-item-search">
-          
-            <a href="javascript:;" class="popup-trigger">
-          
-            
-              <i class="menu-item-icon fa fa-search fa-fw"></i> <br />
-            
-            搜索
-          </a>
-        </li>
-      
-    </ul>
-  
-
-  
-    <div class="site-search">
-      
-  <div class="popup search-popup local-search-popup">
-  <div class="local-search-header clearfix">
-    <span class="search-icon">
-      <i class="fa fa-search"></i>
-    </span>
-    <span class="popup-btn-close">
-      <i class="fa fa-times-circle"></i>
-    </span>
-    <div class="local-search-input-wrapper">
-      <input autocomplete="off"
-             placeholder="搜索..." spellcheck="false"
-             type="text" id="local-search-input">
-    </div>
-  </div>
-  <div id="local-search-result"></div>
-</div>
-
-
-
-    </div>
-  
-</nav>
-
-
-
- </div>
-    </header>
-
-    <main id="main" class="main">
-      <div class="main-inner">
-        <div class="content-wrap">
-          <div id="content" class="content">
-            
-  <section id="posts" class="posts-expand">
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="https://sounio.github.io/2023/07/13/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Sounio">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2023/07/13/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/" itemprop="url">操作系统</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2023-07-13T12:51:38+08:00">
-                2023-07-13
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          进程进程有几种状态创建（Created）：进程正在被创建，但尚未开始执行。
-就绪（Ready）：进程已经创建并分配了所有必要的资源，等待被调度器选中并分配CPU资源开始执行。
-运行（Running）：被调度器选中的进程正在执行，并占用CPU资源。
-阻塞（Blocked）：进程由于某些原因无法继续执行
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2023/07/13/%E6%93%8D%E4%BD%9C%E7%B3%BB%E7%BB%9F/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="https://sounio.github.io/2023/07/11/%E7%A7%8B%E6%8B%9B/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Sounio">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2023/07/11/%E7%A7%8B%E6%8B%9B/" itemprop="url">秋招</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2023-07-11T11:10:17+08:00">
-                2023-07-11
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          秋招此贴记录秋招投递以及面试相关
-
-
-
-公司
-投递
-测评
-笔试
-
-
-
-
-
-
-
-大疆
-7&#x2F;11 后端开发
-7&#x2F;12
-
-
-
-
-
-
-
-米哈游
-7&#x2F;12
-
-
-
-
-
-
-
-
-字节
-7&#x2F;12
-
-
-
-
-
-
-
-
-小红书
-7&#x2F;12
-
-
-
-
-
-
-
-
-帆软
-7&#x2F;1
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2023/07/11/%E7%A7%8B%E6%8B%9B/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="https://sounio.github.io/2023/07/05/%E7%BD%91%E7%BB%9C%E7%9B%B8%E5%85%B3/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Sounio">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2023/07/05/%E7%BD%91%E7%BB%9C%E7%9B%B8%E5%85%B3/" itemprop="url">网络相关</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2023-07-05T15:39:34+08:00">
-                2023-07-05
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          计算机网络编程什么是网络编程？
-计算机和计算机之间通过网络进行数据传输
-##常见架构
-CS需要客户端，本地有一个客户端程序，远程有一个服务器端程序
-体验好、要开发客户端
-更新麻烦
-###BS
-只需要一个浏览器，用户通过不同的网址，客户访问不同的服务器
-方便
-体验一般
-三要素IP设备在网络中的地址，唯
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2023/07/05/%E7%BD%91%E7%BB%9C%E7%9B%B8%E5%85%B3/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="https://sounio.github.io/2023/06/25/MySQL/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Sounio">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2023/06/25/MySQL/" itemprop="url">MySQL</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2023-06-25T11:25:45+08:00">
-                2023-06-25
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          #MySQL
-安装mysql安装到系统后，自动注册为一个系统服务mysql80，
-123456启动:net start mysql80停止：net stop mysql80连接：mysql [-h 127.0.0.0.1] [-P 3306] -u root -p // 127这个是连接的ip地址，
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2023/06/25/MySQL/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="https://sounio.github.io/2023/06/25/Redis/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Sounio">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2023/06/25/Redis/" itemprop="url">Redis</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2023-06-25T10:55:05+08:00">
-                2023-06-25
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          RedisKey的通用命令redis命令不区分大小写，但是key是区分大小写的。没有返回值的命令执行成功会返回1，失败返回0。
-**KEYS ***
-查看所有的key，返回值是一个数组
-
-
-EXISTS
-EXISTS key [key ...]：返回给定的key中已存在的个数，一个都不存在返回0。
-
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2023/06/25/Redis/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="https://sounio.github.io/2023/06/11/JAVA%E7%AE%97%E6%B3%95%E5%BA%94%E7%94%A8%E5%9F%BA%E7%A1%80/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Sounio">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2023/06/11/JAVA%E7%AE%97%E6%B3%95%E5%BA%94%E7%94%A8%E5%9F%BA%E7%A1%80/" itemprop="url">JAVA算法应用基础</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2023-06-11T22:07:28+08:00">
-                2023-06-11
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          Linkedlist链表结构
-LinkedList 实现了 Queue 接口，可作为队列使用。
-LinkedList 实现了 List 接口，可进行列表的相关操作。
-LinkedList 实现了 Deque 接口，可作为队列使用。
-LinkedList 实现了 Cloneable 接口，可实现克隆。
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2023/06/11/JAVA%E7%AE%97%E6%B3%95%E5%BA%94%E7%94%A8%E5%9F%BA%E7%A1%80/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="https://sounio.github.io/2023/06/01/yaoguaimall/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Sounio">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2023/06/01/yaoguaimall/" itemprop="url">YaoguaiMall</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2023-06-01T12:55:04+08:00">
-                2023-06-01
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          YaoGuaiMall一、虚拟环境虚拟机使用VirtualBox。
-不用去下载linux镜像，使用vagrant（一个软件）快速创建虚拟机。他会去官方仓库下载安装。
-安装好开机后使用vagrant ssh进行连接。
-网络地址转换虚拟机可以使用端口转发：将virtualbox内各组件的端口和windo
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2023/06/01/yaoguaimall/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="https://sounio.github.io/2023/05/31/Redis%E7%9B%B8%E5%85%B3/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Sounio">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2023/05/31/Redis%E7%9B%B8%E5%85%B3/" itemprop="url">Redis相关</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2023-05-31T22:53:47+08:00">
-                2023-05-31
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          Redis为什么要用Redis
-高性能：假如用户第一次访问数据库中的某些数据。这个过程会比较慢，因为是从硬盘上读取的。将该用户访问的数据存在缓存中，这样下一次再访问这些数据的时候就可以直接从缓存中获取了。操作缓存就是直接操作内存，所以速度相当快。如果数据库中的对应数据改变的之后，同步改变缓存中相应的
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2023/05/31/Redis%E7%9B%B8%E5%85%B3/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="https://sounio.github.io/2023/05/08/%E4%B8%80%E4%BA%9B%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Sounio">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2023/05/08/%E4%B8%80%E4%BA%9B%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/" itemprop="url">一些基础知识</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2023-05-08T13:02:53+08:00">
-                2023-05-08
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          jarjar包就是 Java Archive File。其实就是一个项目的打包,或者说是一些能够直接拿来用的业务模块。
-jar 与 zip 唯一的区别就是在 jar 文件的内容中，包含了一个 META-INF&#x2F;MANIFEST.MF 文件，该文件是在生成 jar 文件的时候自动创建的，作为
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2023/05/08/%E4%B8%80%E4%BA%9B%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
-      
-
-  
-
-  
-  
-  
-
-  <article class="post post-type-normal" itemscope itemtype="http://schema.org/Article">
-  
-  
-  
-  <div class="post-block">
-    <link itemprop="mainEntityOfPage" href="https://sounio.github.io/2023/05/07/Spring/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="name" content="">
-      <meta itemprop="description" content="">
-      <meta itemprop="image" content="/images/avatar.gif">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="Sounio">
-    </span>
-
-    
-      <header class="post-header">
-
-        
-        
-          <h1 class="post-title" itemprop="name headline">
-                
-                <a class="post-title-link" href="/2023/05/07/Spring/" itemprop="url">Spring</a></h1>
-        
-
-        <div class="post-meta">
-          <span class="post-time">
-            
-              <span class="post-meta-item-icon">
-                <i class="fa fa-calendar-o"></i>
-              </span>
-              
-                <span class="post-meta-item-text">发表于</span>
-              
-              <time title="创建于" itemprop="dateCreated datePublished" datetime="2023-05-07T22:25:45+08:00">
-                2023-05-07
-              </time>
-            
-
-            
-
-            
-          </span>
-
-          
-
-          
-            
-          
-
-          
-          
-
-          
-
-          
-
-          
-
-        </div>
-      </header>
-    
-
-    
-    
-    
-    <div class="post-body" itemprop="articleBody">
-
-      
-      
-
-      
-        
-          
-          Ioc和AopIoCIoC（Inverse of Control:控制反转）是一种设计思想，就是将原本在程序中手动创建对象的控制权，交由Spring框架来管理。IoC 容器是 Spring 用来实现 IoC 的载体， IoC 容器实际上就是个Map（key，value）,Map 中存放的是各种对象。
-          ...
-          <!--noindex-->
-          <div class="post-button text-center">
-            <a class="btn" href="/2023/05/07/Spring/#more" rel="contents">
-              阅读全文 &raquo;
-            </a>
-          </div>
-          <!--/noindex-->
-        
-      
-    </div>
-    
-    
-    
-
-    
-
-    
-
-    
-
-    <footer class="post-footer">
-      
-
-      
-
-      
-
-      
-      
-        <div class="post-eof"></div>
-      
-    </footer>
-  </div>
-  
-  
-  
-  </article>
-
-
-    
-  </section>
-
-  
-  <nav class="pagination">
-    <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="extend next" rel="next" href="/page/2/">&lt;i class&#x3D;&quot;fa fa-angle-right&quot;&gt;&lt;&#x2F;i&gt;</a>
-  </nav>
-
-
-
-          </div>
-          
-
-
-          
-
-        </div>
-        
-          
-  
-  <div class="sidebar-toggle">
-    <div class="sidebar-toggle-line-wrap">
-      <span class="sidebar-toggle-line sidebar-toggle-line-first"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-middle"></span>
-      <span class="sidebar-toggle-line sidebar-toggle-line-last"></span>
-    </div>
-  </div>
-
-  <aside id="sidebar" class="sidebar">
-    
-    <div class="sidebar-inner">
-
-      
-
-      
-
-      <section class="site-overview-wrap sidebar-panel sidebar-panel-active">
-        <div class="site-overview">
-          <div class="site-author motion-element" itemprop="author" itemscope itemtype="http://schema.org/Person">
-            
-              <p class="site-author-name" itemprop="name"></p>
-              <p class="site-description motion-element" itemprop="description"></p>
-          </div>
-
-          <nav class="site-state motion-element">
-
-            
-              <div class="site-state-item site-state-posts">
-              
-                <a href="/archives/%20%7C%7C%20archive">
-              
-                  <span class="site-state-item-count">15</span>
-                  <span class="site-state-item-name">日志</span>
-                </a>
-              </div>
-            
-
-            
-
-            
-              
-              
-              <div class="site-state-item site-state-tags">
-                
-                  <span class="site-state-item-count">11</span>
-                  <span class="site-state-item-name">标签</span>
-                
-              </div>
-            
-
-          </nav>
-
-          
-
-          
-
-          
-          
-
-          
-          
-
-          
-
-        </div>
-      </section>
-
-      
-
-      
-
-    </div>
-  </aside>
-
-
-        
-      </div>
-    </main>
-
-    <footer id="footer" class="footer">
-      <div class="footer-inner">
-        <div class="copyright">&copy; <span itemprop="copyrightYear">2023</span>
-  <span class="with-love">
-    <i class="fa fa-user"></i>
-  </span>
-  <span class="author" itemprop="copyrightHolder">sounio</span>
-
-  
-</div>
-
-
-  <div class="powered-by">由 <a class="theme-link" target="_blank" href="https://hexo.io">Hexo</a> 强力驱动</div>
-
-
-
-  <span class="post-meta-divider">|</span>
-
-
-
-  <div class="theme-info">主题 &mdash; <a class="theme-link" target="_blank" href="https://github.com/iissnan/hexo-theme-next">NexT.Gemini</a> v5.1.4</div>
-
-
-
-
-        
-
-
-
-
-
-
-
-        
-      </div>
-    </footer>
-
-    
-      <div class="back-to-top">
-        <i class="fa fa-arrow-up"></i>
-        
-      </div>
-    
-
-    
-
-  </div>
-
-  
-
-<script type="text/javascript">
-  if (Object.prototype.toString.call(window.Promise) !== '[object Function]') {
-    window.Promise = null;
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sounio</title>
+<style>
+:root{--paper:#fcf7ed;--ink:#33251f;--warm:#c46243;--muted:#756156;--rule:#70311632;--book:Baskerville,"Times New Roman","Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "PingFang SC","Microsoft Yahei",sans-serif}
+::selection{background:#edb895;color:#341e17}a,button{color:inherit;font:inherit;border:0;padding:0;background:none;cursor:pointer;text-decoration:none;transition:color .15s}
+:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+.wrap{width:min(82%,1260px);margin:auto}
+header{height:clamp(440px,40vw,675px);position:relative;isolation:isolate}
+header canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+nav,footer{display:flex;align-items:center;gap:clamp(24px,3vw,52px);font-size:15px}
+nav{height:88px}
+nav a{margin-left:auto;font:17px Georgia,serif}nav button,nav a{position:relative;line-height:44px}
+nav>button[aria-pressed=true]::after{content:"";position:absolute;height:2px;inset:auto 0 2px;background:var(--warm)}
+a:hover,button:hover{color:var(--link)}#toggle{width:44px;margin:0 -13px 0 -14px;display:grid;place-items:center;height:44px}
+#toggle:before{content:"";width:6px;height:13px;border-inline:2px solid currentColor}
+#toggle.off:before{width:0;height:0;border:7px solid transparent;border-right:0;border-left:11px solid}
+header h1{margin:0 0 0 -.046em;position:absolute;top:40%;transform:translateY(-50%);font:normal clamp(90px,12.5vw,216px)/1.08 var(--book);letter-spacing:-.042em}
+main{padding:clamp(42px,4.5vw,85px) 0 72px;display:grid;grid-template-columns:26% 1fr}
+h2{margin:0;font:normal 29px/1.4 var(--book);letter-spacing:.04em}
+.item{display:grid;width:100%;grid-template-columns:auto 1fr auto auto;align-items:baseline;text-align:left;gap:clamp(18px,3vw,52px);padding:24px 0;border-bottom:1px solid var(--rule)}
+.item:first-child{padding-top:0}.item[hidden]{display:none}
+time,.item small,footer{font-size:14px;color:var(--muted)}
+time{font:15px Georgia,serif;font-variant-numeric:tabular-nums}
+strong{font:normal clamp(20px,1.65vw,30px)/1.55 var(--book);letter-spacing:.012em}
+i{font:22px Georgia,serif;color:var(--warm);transition:transform .35s}
+.item:hover i{transform:translateX(4px)}
+footer{justify-content:space-between;padding:22px 0 28px;border-top:1px solid var(--rule)}
+footer span{font:italic 17px var(--book)}
+@media(max-width:780px){
+.wrap{width:87%}nav{font-size:14px;gap:22px;height:70px}nav a{font-size:15px}
+header{height:clamp(402px,78vw,496px)}header h1{top:35%;font-size:17vw}
+main{display:block;padding:36px 0 58px}h2{font-size:24px;margin-bottom:25px}
+.item{grid-template-columns:auto 1fr auto;gap:4px 18px;padding:20px 0}
+.item small,time{font-size:13px}.item strong{grid-area:2/1/3/3}.item i{grid-area:2/3}footer{font-size:13px}
+}
+@media(max-width:480px){header h1{font-size:23vw;top:33%}nav{gap:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[hidden]{display:none!important}
+
+body{--link:#9b4329}
+.choice{position:relative;display:flex}
+#phase,#toggle{display:grid;place-items:center;width:44px;height:44px}
+#phase{margin:0 -11px}#toggle{margin-left:-15px}
+#periods{position:absolute;right:-12px;top:49px;width:174px;padding:8px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 12px 42px #341d1014;z-index:2}
+#periods button{display:flex;width:100%;align-items:center;gap:12px;padding:0 11px;font-size:14px}
+#periods button:first-child{border-bottom:1px solid var(--rule)}
+#periods button[aria-pressed=true]:after{content:'✓';margin-left:auto;color:var(--link)}
+#periods button:hover{background:var(--rule)}#periods button:not(:first-child):before{content:'';width:12px;height:12px;background:var(--disc);border-radius:50%}
+[data-id=dawn]{--disc:#eea078}[data-id=day]{--disc:#dda043}[data-id=dusk]{--disc:#c46243}[data-id=night]{--disc:#634038}
+.item small{font-size:13px;letter-spacing:.06em}
+.item time{font-variant-numeric:lining-nums tabular-nums;letter-spacing:.025em}
+.item:hover i{transform:translate(4px,0)}.project:hover i{transform:translate(3px,-3px)}
+@media(max-width:780px){#toggle{margin-left:-19px}#phase{margin:0 -10px}nav{gap:18px}}
+@media(max-width:374px){nav{gap:12px;font-size:13px}#toggle{margin-left:-15px}}
+.bar{border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;margin:0 auto;width:min(88%,1120px);height:76px}
+.bar button{font-size:15px;line-height:44px}.bar span{font:italic 28px var(--book)}
+.copy{max-width:min(86%,684px);margin:clamp(42px,7vw,100px) auto 15vh;font:18px/2 "PingFang SC","Microsoft Yahei",sans-serif}
+.copy h1{font:normal clamp(28px,4vw,49px)/1.35 var(--book);margin:12px 0 40px;text-wrap:balance;outline:none}
+.copy h2{font-size:1.45em;margin:2em 0 .6em}
+.copy a{color:var(--link);border-bottom:1px solid;display:inline-block;margin-top:1.25em}
+figure{margin:2em 0}#demo{width:100%;display:block;height:clamp(150px,23vw,208px)}
+.adjust{display:flex;align-items:center;gap:16px;font-size:14px;padding:12px 0;border-block:1px solid var(--rule)}
+.adjust button{color:var(--link);padding-right:16px;border-right:1px solid var(--rule)}
+output{text-align:right;width:3em;font-variant-numeric:tabular-nums}
+input{accent-color:var(--link);flex:1;min-width:45px;cursor:pointer}
+pre{font:14px/1.9 Menlo,monospace;overflow:auto;background:color-mix(in srgb,var(--warm) 7%,transparent);padding:1.5em;border-left:2px solid var(--warm)}
+@media(max-width:550px){.copy{font-size:16px}.adjust{gap:10px;font-size:13px}.adjust button{padding-right:10px}pre{font-size:12px}footer{padding-bottom:36px}}
+@media(prefers-reduced-motion:no-preference){.copy{animation:in .44s ease-out}@keyframes in{from{opacity:0;transform:translateY(5px)}}}
+</style></head>
+<body>
+<div id="home">
+<header>
+<canvas aria-hidden="true" id="land"></canvas><canvas aria-hidden="true" id="air"></canvas>
+<div class="wrap">
+<nav aria-label="按内容浏览"><button aria-pressed="true">首页</button><button aria-pressed="false">文章</button><button aria-pressed="false">作品</button><a href="https://github.com/sounio" target="_blank" rel="noopener">GitHub ↗</a><div class="choice">
+<button id="phase" aria-expanded="false" aria-controls="periods" title="切换时段"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><g id="symbol"></g></svg></button>
+<div id="periods" hidden>
+<button data-id="auto">跟随本地时间</button>
+<button data-id="dawn">清晨</button><button data-id="day">白天</button>
+<button data-id="dusk">黄昏</button><button data-id="night">深夜</button>
+</div></div><button id="toggle" aria-label="暂停动画"></button></nav>
+<h1>Sounio</h1></div></header>
+<main class="wrap" id="notes"><h2 aria-live="polite">最近更新</h2>
+<div>
+<a class="item" id="post" href="#canvas-sea"><time datetime="2026-12-17">2026.12.17</time><strong>用 Canvas 画一片会动的海</strong><small>文章</small><i>→</i></a>
+<a class="item project" target="_blank" rel="noopener" href="/tidelines/"><time datetime="2026-12-17">2026.12.17</time><strong>汐间 · 海岸自然小刊</strong><small>作品</small><i>↗</i></a>
+</div></main>
+<footer class="wrap"><span>© Sounio</span><a href="/old/" target="_blank" rel="noopener">旧博客 ↗</a></footer></div>
+<article hidden id="reader">
+<div class="bar"><button id="back">←　返回</button><span>Sounio</span></div>
+<div class="copy">
+<time datetime="2026-12-17">2026.12.17</time>
+<h1 tabindex="-1">用 Canvas 画一片会动的海</h1>
+<p>打开《汐间》，先看螺壳贴着水面的地方。那里有一道很细的白边。浪往上爬时，白边会断成几截，露出底下的阴影。</p>
+<h2>让一个浪尖消失</h2>
+<p>在画布上画一条正弦曲线，让它缓缓向左走。盯住其中一个浪尖，它会从屏幕这头一直跑到另一头，形状一点没变。</p>
+<p>试着把下面的滑杆往右拖。第二组波频率更高，速度也不同。两个浪尖碰上时，水面隆起。过一会儿，其中一个落进另一个的波谷，隆起就消失了。</p>
+<figure>
+<canvas id="demo" role="img" aria-label="长波与短波叠加的实时示意图"></canvas>
+<div class="adjust"><button id="freeze">暂停</button><label for="amount">短波振幅</label><input id="amount" type="range" value="36" min="0" max="100"><output for="amount">36%</output></div>
+</figure>
+<p>把长波的振幅定为 1，滑杆控制短波相对它的大小。下面几行就是上图计算波高的简化公式。<code>x</code> 表示水平位置，<code>t</code> 表示经过的秒数。</p>
+<pre><code>function height(x, t, amount) {
+  const long = Math.sin(x - t)
+  const short = Math.sin(2.7 * x + 1.4 * t)
+  return long + amount / 100 * short
+}</code></pre>
+<h2>从一条线到一片海</h2>
+<p>《汐间》里有五组波。每组波的相位还跟离岸距离有关，所以沿着画面往远处看，下一道浪的形状也会变。越靠近地平线，浪与浪的间距压得越窄，远处就只剩几道细纹。</p>
+<p>再看螺壳下沿。白边和阴影从同一条水线算出来，彼此错开几像素。浪退下去时，影子跟着水线走，螺壳就稳稳留在了沙滩上。</p>
+<a class="project" target="_blank" rel="noopener" href="/tidelines/">打开《汐间》 ↗</a>
+</div></article>
+<script>
+const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const {sin,cos,PI,abs,exp,sqrt,min,max,pow,floor}=Math;
+const land=$('#land'),air=$('#air'),g=land.getContext('2d'),a=air.getContext('2d');
+const keys=['dawn','day','dusk','night'];
+// paper, text, muted, horizon, disc, distant hills, middle, foreground, reflections, link
+const pal=[
+ ['fff3e3','3a2823','775749','ffdbb7','eb9167','ebc2a5','d59077','a65f4b','d37b52','9b4026'],
+ ['fdf9f0','33251f','715b50','faeed6','e6a047','ebcc9f','cc9263','985636','cf8642','984121'],
+ ['fcf7ed','33251f','756156','ffe1b9','c46243','efbc96','d98156','a7462c','c46243','994221'],
+ ['241b1a','f7ebda','d6bca9','975835','ffe3ad','955a44','623a32','3b2523','f1b578','ffba8d']
+].map(row=>row.map(hex=>hex.match(/../g).map(c=>parseInt(c,16))));
+const clamp=x=>max(0,min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
+const rgb=(c,alpha=1)=>'rgba('+c.map(Math.round).join(',')+','+alpha+')';
+const mix=(c,b,u)=>c.map((v,i)=>v+(b[i]-v)*u);
+let w,h,d,y,x,r,seed,t=0,swells,stars,cache=[],weights,colors,mode='auto';
+let playing=!reduce.matches,reading=false,visible=true,graphOn=!reduce.matches,graphTime=0;
+let contour,discGrain,orbY,orbR,blend,frame,prev=0;
+function rnd(){return (seed=seed*16807%2147483647)/2147483647}
+function atTime(hour){
+ const stops=[[0,3],[4.6,3],[6,0],[7.5,0],[9.7,1],[15,1],[17.3,2],[18.6,2],[20.5,3],[24,3]];
+ for(let j=1;j<stops.length;j++){
+  const [b,id]=stops[j],[lo,from]=stops[j-1];
+  if(hour<=b){const out=[0,0,0,0],v=smooth((hour-lo)/(b-lo));out[from]+=1-v;out[id]+=v;return out}
+ }
+}
+function target(){
+ const date=new Date();
+ return mode==='auto'?atTime(date.getHours()+date.getMinutes()/60):keys.map(id=>+(id===mode));
+}
+function scene(id){
+ if(cache[id])return cache[id];
+ const pic=document.createElement('canvas');pic.width=land.width;pic.height=land.height;
+ const ctx=pic.getContext('2d',{willReadFrequently:true});ctx.scale(pic.width/w,pic.height/h);
+ const [paper,ink,mute,haze,sun,far,mid,near]=pal[id],night=id===3;
+ const gradient=ctx.createLinearGradient(0,0,0,h);
+ gradient.addColorStop(0,rgb(paper));gradient.addColorStop(.33,rgb(paper));gradient.addColorStop(.717,rgb(mix(paper,haze,[.84,.6,.35,.64][id])));gradient.addColorStop(.718,rgb(mix(paper,haze,night?.38:.3)));gradient.addColorStop(1,rgb(paper));
+ ctx.fillStyle=gradient;ctx.fillRect(0,0,w+1,h+1);
+ 
+
+ seed=20261;
+ // Paper-thin veils in the morning, short horizontal streaks of cloud at noon.
+ if(id<2)for(let k=0;k<10;k++){
+  const cx=(.42+.66*rnd())*w,cy=y-r*(.48+2.05*rnd()),len=w*(.052+.13*rnd());
+  ctx.fillStyle=rgb([255,253,239],id===0?.055:.083);
+  for(let i=0;i<84;i++){
+   const u=rnd()+rnd()-1;
+   ctx.beginPath();ctx.ellipse(cx+u*len,cy+(rnd()-.5)*(1-abs(u))*r*.14-u*r*.046,rnd()*len*.33,.25+rnd()*1.12,0,0,PI*2);ctx.fill();
   }
-</script>
-
-
-
-
-
-
-
-
-
-  
-
-
-
-
-
-
-  
-  
-
-
-
-
-
-
-
-  
-  
-    <script type="text/javascript" src="/lib/jquery/index.js?v=2.1.3"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/fastclick/lib/fastclick.min.js?v=1.0.6"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/jquery_lazyload/jquery.lazyload.js?v=1.9.7"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/velocity/velocity.min.js?v=1.2.1"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/velocity/velocity.ui.min.js?v=1.2.1"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/fancybox/source/jquery.fancybox.pack.js?v=2.1.5"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/three/three.min.js"></script>
-  
-
-  
-  
-    <script type="text/javascript" src="/lib/three/canvas_lines.min.js"></script>
-  
-
-
-  
-
-
-  <script type="text/javascript" src="/js/src/utils.js?v=5.1.4"></script>
-
-  <script type="text/javascript" src="/js/src/motion.js?v=5.1.4"></script>
-
-
-
-  
-  
-
-
-  <script type="text/javascript" src="/js/src/affix.js?v=5.1.4"></script>
-
-  <script type="text/javascript" src="/js/src/schemes/pisces.js?v=5.1.4"></script>
-
-
-
-  
-
-  
-
-
-  <script type="text/javascript" src="/js/src/bootstrap.js?v=5.1.4"></script>
-
-
-
-  
-
-
-  
-
-
-
-
-	
-
-
-
-
-
-  
-
-
-
-
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-  
-
-  <script type="text/javascript">
-    // Popup Window;
-    var isfetched = false;
-    var isXml = true;
-    // Search DB path;
-    var search_path = "search.xml";
-    if (search_path.length === 0) {
-      search_path = "search.xml";
-    } else if (/json$/i.test(search_path)) {
-      isXml = false;
-    }
-    var path = "/" + search_path;
-    // monitor main search box;
-
-    var onPopupClose = function (e) {
-      $('.popup').hide();
-      $('#local-search-input').val('');
-      $('.search-result-list').remove();
-      $('#no-result').remove();
-      $(".local-search-pop-overlay").remove();
-      $('body').css('overflow', '');
-    }
-
-    function proceedsearch() {
-      $("body")
-        .append('<div class="search-popup-overlay local-search-pop-overlay"></div>')
-        .css('overflow', 'hidden');
-      $('.search-popup-overlay').click(onPopupClose);
-      $('.popup').toggle();
-      var $localSearchInput = $('#local-search-input');
-      $localSearchInput.attr("autocapitalize", "none");
-      $localSearchInput.attr("autocorrect", "off");
-      $localSearchInput.focus();
-    }
-
-    // search function;
-    var searchFunc = function(path, search_id, content_id) {
-      'use strict';
-
-      // start loading animation
-      $("body")
-        .append('<div class="search-popup-overlay local-search-pop-overlay">' +
-          '<div id="search-loading-icon">' +
-          '<i class="fa fa-spinner fa-pulse fa-5x fa-fw"></i>' +
-          '</div>' +
-          '</div>')
-        .css('overflow', 'hidden');
-      $("#search-loading-icon").css('margin', '20% auto 0 auto').css('text-align', 'center');
-
-      $.ajax({
-        url: path,
-        dataType: isXml ? "xml" : "json",
-        async: true,
-        success: function(res) {
-          // get the contents from search data
-          isfetched = true;
-          $('.popup').detach().appendTo('.header-inner');
-          var datas = isXml ? $("entry", res).map(function() {
-            return {
-              title: $("title", this).text(),
-              content: $("content",this).text(),
-              url: $("url" , this).text()
-            };
-          }).get() : res;
-          var input = document.getElementById(search_id);
-          var resultContent = document.getElementById(content_id);
-          var inputEventFunction = function() {
-            var searchText = input.value.trim().toLowerCase();
-            var keywords = searchText.split(/[\s\-]+/);
-            if (keywords.length > 1) {
-              keywords.push(searchText);
-            }
-            var resultItems = [];
-            if (searchText.length > 0) {
-              // perform local searching
-              datas.forEach(function(data) {
-                var isMatch = false;
-                var hitCount = 0;
-                var searchTextCount = 0;
-                var title = data.title.trim();
-                var titleInLowerCase = title.toLowerCase();
-                var content = data.content.trim().replace(/<[^>]+>/g,"");
-                var contentInLowerCase = content.toLowerCase();
-                var articleUrl = decodeURIComponent(data.url);
-                var indexOfTitle = [];
-                var indexOfContent = [];
-                // only match articles with not empty titles
-                if(title != '') {
-                  keywords.forEach(function(keyword) {
-                    function getIndexByWord(word, text, caseSensitive) {
-                      var wordLen = word.length;
-                      if (wordLen === 0) {
-                        return [];
-                      }
-                      var startPosition = 0, position = [], index = [];
-                      if (!caseSensitive) {
-                        text = text.toLowerCase();
-                        word = word.toLowerCase();
-                      }
-                      while ((position = text.indexOf(word, startPosition)) > -1) {
-                        index.push({position: position, word: word});
-                        startPosition = position + wordLen;
-                      }
-                      return index;
-                    }
-
-                    indexOfTitle = indexOfTitle.concat(getIndexByWord(keyword, titleInLowerCase, false));
-                    indexOfContent = indexOfContent.concat(getIndexByWord(keyword, contentInLowerCase, false));
-                  });
-                  if (indexOfTitle.length > 0 || indexOfContent.length > 0) {
-                    isMatch = true;
-                    hitCount = indexOfTitle.length + indexOfContent.length;
-                  }
-                }
-
-                // show search results
-
-                if (isMatch) {
-                  // sort index by position of keyword
-
-                  [indexOfTitle, indexOfContent].forEach(function (index) {
-                    index.sort(function (itemLeft, itemRight) {
-                      if (itemRight.position !== itemLeft.position) {
-                        return itemRight.position - itemLeft.position;
-                      } else {
-                        return itemLeft.word.length - itemRight.word.length;
-                      }
-                    });
-                  });
-
-                  // merge hits into slices
-
-                  function mergeIntoSlice(text, start, end, index) {
-                    var item = index[index.length - 1];
-                    var position = item.position;
-                    var word = item.word;
-                    var hits = [];
-                    var searchTextCountInSlice = 0;
-                    while (position + word.length <= end && index.length != 0) {
-                      if (word === searchText) {
-                        searchTextCountInSlice++;
-                      }
-                      hits.push({position: position, length: word.length});
-                      var wordEnd = position + word.length;
-
-                      // move to next position of hit
-
-                      index.pop();
-                      while (index.length != 0) {
-                        item = index[index.length - 1];
-                        position = item.position;
-                        word = item.word;
-                        if (wordEnd > position) {
-                          index.pop();
-                        } else {
-                          break;
-                        }
-                      }
-                    }
-                    searchTextCount += searchTextCountInSlice;
-                    return {
-                      hits: hits,
-                      start: start,
-                      end: end,
-                      searchTextCount: searchTextCountInSlice
-                    };
-                  }
-
-                  var slicesOfTitle = [];
-                  if (indexOfTitle.length != 0) {
-                    slicesOfTitle.push(mergeIntoSlice(title, 0, title.length, indexOfTitle));
-                  }
-
-                  var slicesOfContent = [];
-                  while (indexOfContent.length != 0) {
-                    var item = indexOfContent[indexOfContent.length - 1];
-                    var position = item.position;
-                    var word = item.word;
-                    // cut out 100 characters
-                    var start = position - 20;
-                    var end = position + 80;
-                    if(start < 0){
-                      start = 0;
-                    }
-                    if (end < position + word.length) {
-                      end = position + word.length;
-                    }
-                    if(end > content.length){
-                      end = content.length;
-                    }
-                    slicesOfContent.push(mergeIntoSlice(content, start, end, indexOfContent));
-                  }
-
-                  // sort slices in content by search text's count and hits' count
-
-                  slicesOfContent.sort(function (sliceLeft, sliceRight) {
-                    if (sliceLeft.searchTextCount !== sliceRight.searchTextCount) {
-                      return sliceRight.searchTextCount - sliceLeft.searchTextCount;
-                    } else if (sliceLeft.hits.length !== sliceRight.hits.length) {
-                      return sliceRight.hits.length - sliceLeft.hits.length;
-                    } else {
-                      return sliceLeft.start - sliceRight.start;
-                    }
-                  });
-
-                  // select top N slices in content
-
-                  var upperBound = parseInt('1');
-                  if (upperBound >= 0) {
-                    slicesOfContent = slicesOfContent.slice(0, upperBound);
-                  }
-
-                  // highlight title and content
-
-                  function highlightKeyword(text, slice) {
-                    var result = '';
-                    var prevEnd = slice.start;
-                    slice.hits.forEach(function (hit) {
-                      result += text.substring(prevEnd, hit.position);
-                      var end = hit.position + hit.length;
-                      result += '<b class="search-keyword">' + text.substring(hit.position, end) + '</b>';
-                      prevEnd = end;
-                    });
-                    result += text.substring(prevEnd, slice.end);
-                    return result;
-                  }
-
-                  var resultItem = '';
-
-                  if (slicesOfTitle.length != 0) {
-                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + highlightKeyword(title, slicesOfTitle[0]) + "</a>";
-                  } else {
-                    resultItem += "<li><a href='" + articleUrl + "' class='search-result-title'>" + title + "</a>";
-                  }
-
-                  slicesOfContent.forEach(function (slice) {
-                    resultItem += "<a href='" + articleUrl + "'>" +
-                      "<p class=\"search-result\">" + highlightKeyword(content, slice) +
-                      "...</p>" + "</a>";
-                  });
-
-                  resultItem += "</li>";
-                  resultItems.push({
-                    item: resultItem,
-                    searchTextCount: searchTextCount,
-                    hitCount: hitCount,
-                    id: resultItems.length
-                  });
-                }
-              })
-            };
-            if (keywords.length === 1 && keywords[0] === "") {
-              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-search fa-5x" /></div>'
-            } else if (resultItems.length === 0) {
-              resultContent.innerHTML = '<div id="no-result"><i class="fa fa-frown-o fa-5x" /></div>'
-            } else {
-              resultItems.sort(function (resultLeft, resultRight) {
-                if (resultLeft.searchTextCount !== resultRight.searchTextCount) {
-                  return resultRight.searchTextCount - resultLeft.searchTextCount;
-                } else if (resultLeft.hitCount !== resultRight.hitCount) {
-                  return resultRight.hitCount - resultLeft.hitCount;
-                } else {
-                  return resultRight.id - resultLeft.id;
-                }
-              });
-              var searchResultList = '<ul class=\"search-result-list\">';
-              resultItems.forEach(function (result) {
-                searchResultList += result.item;
-              })
-              searchResultList += "</ul>";
-              resultContent.innerHTML = searchResultList;
-            }
-          }
-
-          if ('auto' === 'auto') {
-            input.addEventListener('input', inputEventFunction);
-          } else {
-            $('.search-icon').click(inputEventFunction);
-            input.addEventListener('keypress', function (event) {
-              if (event.keyCode === 13) {
-                inputEventFunction();
-              }
-            });
-          }
-
-          // remove loading animation
-          $(".local-search-pop-overlay").remove();
-          $('body').css('overflow', '');
-
-          proceedsearch();
-        }
-      });
-    }
-
-    // handle and trigger popup window;
-    $('.popup-trigger').click(function(e) {
-      e.stopPropagation();
-      if (isfetched === false) {
-        searchFunc(path, 'local-search-input', 'local-search-result');
-      } else {
-        proceedsearch();
-      };
-    });
-
-    $('.popup-btn-close').click(onPopupClose);
-    $('.popup').click(function(e){
-      e.stopPropagation();
-    });
-    $(document).on('keyup', function (event) {
-      var shouldDismissSearchPopup = event.which === 27 &&
-        $('.search-popup').is(':visible');
-      if (shouldDismissSearchPopup) {
-        onPopupClose();
-      }
-    });
-  </script>
-
-
-
-
-
-  
-
-  
-
-  
-
-  
-  
-
-  
-
-  
-
-  
-
-</body>
-</html>
+ }
+ // Fixed coastline shared by all four print layers.
+ seed=63237;
+ function ridge(side,end,H,phase,ink,depth){
+  const len=end*w,base=y+(depth===2?1.2:0),path=new Path2D();
+  path.moveTo(side?w:0,base);
+  for(let j=0;j<=len*d;j++){
+   const u=j/(len*d),px=side?w-j/d:j/d;
+   let v=.78+.16*sin(11*u+phase)+.09*sin(26*u+phase)+.049*cos(63*u+phase);
+   for(let k=0;k<6;k++)v+=.027*pow(.63,k)*sin((94*pow(2.17,k))*u+phase*k+3.2);
+   const ht=max(0,(v+.016*rnd())*H*h*pow(1-u,.84));
+   path.lineTo(px,base-ht);
+   const at=Math.round(px*d);contour[at]=min(contour[at],base-ht);
+  }
+  path.lineTo(side?w-len:len,base);path.closePath();
+  const wash=ctx.createLinearGradient(0,y-H*h,0,y);
+  wash.addColorStop(0,rgb(ink));wash.addColorStop(1,rgb(mix(ink,night?paper:haze,id===0?.46:night?.21:.11)));
+  ctx.save();ctx.fillStyle=wash;ctx.fill(path);ctx.clip(path);
+  ctx.strokeStyle=rgb(night?paper:near,.052);
+  for(let k=0;k<len*.82;k++){
+   const u=rnd(),s=side?-1:1,ox=side?w-u*len:u*len,oy=y-H*h*rnd(),dx=s*(.1+rnd())*r;
+   ctx.lineWidth=rnd()*1.4;
+   ctx.beginPath();ctx.moveTo(ox,oy);ctx.quadraticCurveTo(ox+dx*.27,oy+H*h*.37,ox+dx,y);ctx.stroke();
+  }
+  ctx.restore();
+ }
+ ridge(0,.54,.089,2,mix(far,paper,.14),0);ridge(1,.52,.16,1,far,0);
+ ridge(1,.337,.216,4,mid,1);ridge(0,.405,.121,4,mid,1);
+ ridge(1,.19,.258,2,near,2);ridge(0,.23,.107,1,near,2);
+ const img=ctx.getImageData(0,0,pic.width,pic.height),data=img.data;
+ seed=27353;
+ for(let j=0;j<data.length;j+=4){
+   const dark=night?data[j]>128:data[j+1]<207;
+   const noise=(rnd()+rnd()-1)*(dark?39:night?10:7)+(dark&&rnd()<.034?58:0);
+   data[j]+=noise;data[j+1]+=noise;data[j+2]+=noise;
+ }
+ ctx.putImageData(img,0,0);cache[id]=pic;return pic;
+}
+function compose(vals){
+ weights=vals;
+ colors=pal[0].map((_,k)=>[0,1,2].map(i=>vals.reduce((sum,v,j)=>sum+v*pal[j][k][i],0)));
+ const q=vals[3],dark=q>.57;
+ const tone=dark?pal[3]:pal[2],css=document.body.style;
+ css.setProperty('--paper',rgb(colors[0]));css.setProperty('--ink',rgb(dark?[255,251,242]:mix([40,26,21],[16,8,5],q)));
+ css.setProperty('--muted',rgb(mix(tone[2],dark?[255,251,242]:[11,5,2],clamp(min(q,1-q)*2.6))));
+ css.setProperty('--warm',rgb(dark?tone[8]:tone[4]));css.setProperty('--link',rgb(q>.3&&q<.8?(dark?[255,247,233]:[49,16,7]):tone[9]));
+ css.setProperty('--rule',rgb(tone[1],.19));
+ let total=0;
+ for(let j=0;j<4;j++){
+  if(vals[j]<.00001)continue;
+  total+=vals[j];g.globalAlpha=vals[j]/total;g.save();g.resetTransform();g.drawImage(scene(j),0,0);g.restore();
+ }
+ g.globalAlpha=1;
+ // One disc changes position, size and ink even during a long dawn or dusk.
+ orbY=y-r*vals.reduce((v,s,i)=>v+s*[.99,1.97,1.37,2.05][i],0);
+ orbR=r*vals.reduce((v,s,i)=>v+s*[.88,.79,1,.59][i],0);
+ g.save();
+ g.beginPath();g.arc(x,orbY,orbR,0,2*PI);g.clip();
+ g.beginPath();g.moveTo(x-orbR-2,0);
+ for(let j=floor((x-orbR-2)*d);j<(x+orbR+2)*d;j++)g.lineTo(j/d,contour[j]);
+ g.lineTo(x+orbR+2,0);g.closePath();g.clip();
+ g.fillStyle=rgb(colors[4]);g.fillRect(x-orbR,orbY-orbR,orbR*2,orbR*2);
+ g.globalAlpha=.84-.35*q;
+ g.drawImage(discGrain,x-orbR,orbY-orbR,orbR*2,orbR*2);
+ g.restore();
+ if(reading)chart();else draw();
+}
+function size(){
+ if(!land.clientWidth)return;
+ w=land.clientWidth;h=land.clientHeight;d=min(2,max(1.3,devicePixelRatio),2880/w);
+ for(const c of [land,air]){c.width=Math.round(w*d);c.height=Math.round(h*d);c.getContext('2d').scale(d,d)}
+ cache=[];contour=new Float32Array(land.width+1).fill(h);y=Math.round(h*.717*d)/d;x=w*(w<781?.755:.733);r=min(h*(w<781?.132:.171),w*.11);
+ seed=3481;
+ discGrain=document.createElement('canvas');discGrain.width=discGrain.height=Math.ceil(2*r*d);
+ const grain=discGrain.getContext('2d'),texture=grain.createImageData(discGrain.width,discGrain.height);
+ for(let j=0;j<texture.data.length;j+=4){
+  const v=rnd()+rnd()-1;
+  texture.data[j]=texture.data[j+1]=texture.data[j+2]=v>0?255:0;
+  texture.data[j+3]=abs(v)*76+(rnd()<.024?63:0)
+ }
+ grain.putImageData(texture,0,0);
+ seed=5648;
+ stars=Array.from({length:floor(w*.085)},()=>[rnd()*w,rnd()*y*.84,.28+rnd()**3*1.05,rnd()*PI*2]);
+ swells=Array.from({length:floor(w*2.7)},()=>{
+  const q=rnd()**1.75,px=rnd()*w;
+  return [px,q,(.29+q)*(3+rnd()**2*38),rnd()*6.28,rnd(),rnd()];
+ });
+ compose(weights||target());
+}
+function draw(){
+ a.clearRect(0,0,w,h);
+ const [dawn,day,dusk,night]=weights;
+ if(night){
+  a.fillStyle='#ffe8c5';
+  for(const [px,py,sz,p] of stars){
+   if((px-x)**2+(py-orbY)**2<(orbR+3)**2)continue;
+   a.globalAlpha=night*(.53+.3*cos(p+t*.64));
+   a.beginPath();a.arc(px,py,sz,0,2*PI);a.fill();
+  }
+ }
+ if(dawn){
+  for(let j=0;j<7;j++){
+   const xx=w*(.5+.5*sin(j*27+t*.049)),yy=y-r*(.1+.53*(j%3));
+   a.save();a.translate(xx,yy);a.scale(1,.05);
+   const mist=a.createRadialGradient(0,0,0,0,0,w*.36);
+   mist.addColorStop(0,'#fff5eb');mist.addColorStop(1,'#fff5eb00');
+   a.fillStyle=mist;a.globalAlpha=dawn*.58;a.fillRect(-w*.36,-w*.36,w*.72,w*.72);a.restore();
+  }
+ }
+ // Draw broken reflections of the ridges with finer lines near the horizon.
+ const base=h-y;
+ for(let j=0;j<76;j++){
+  const q=(j+.5)/76,z=q*q*base,shift=sin(j*4.2+t*.73)*q*14+sin(t*.56+j*17)*4;
+  a.globalAlpha=(.28-.12*night)*(1-q)**2*(.65+.35*sin(j*17+t*.53));
+  a.drawImage(land,0,max(0,(y-z*.96-3-1.8*sin(j+t*.76))*d),land.width,2*d,shift,y+1+z,w,.75+q*2);
+ }
+ a.fillStyle=rgb(colors[8]);
+ for(const [px,q,len,p,b,c] of swells){
+  const z=1+q*base,phase=t*.75-q*24+sin(.026*px+t*.23)+p*.31;
+  const glint=exp(-(((px-x+sin(q*72+t*.76)*r*.25)/(r*(.9-.31*q)))**2));
+  const alpha=(.11+.6*glint)*(.24+.76*b)*(.61+.39*sin(phase*2+p))*(1-q*q);
+  a.globalAlpha=min(1,alpha*1.85);
+  const xx=px+sin(phase)*len*.44,yy=y+z+q*3*cos(phase),l=len*(.73+.32*sin(phase+p)),th=(.32+c*1.1)*(1+q)*(.84+glint*.51);
+  a.beginPath();a.moveTo(xx,yy);a.quadraticCurveTo(xx+l*.62,yy-th,xx+l,yy+th*.11);
+  a.quadraticCurveTo(xx+l*.38,yy+th*1.5,xx,yy);a.fill();
+ }
+ a.fillStyle='#4b2c21';
+ for(let i=0;i<4;i++){
+  const u=(t/69+.17)%1,ox=w*(w<481?.255+.72*u:w<781?.535+.43*u:.464+.5*u)-r*[0,.37,.91,1.24][i];
+  const oy=max(h*(w<481?.489:w<781?.467:.285),y-r*(1.8+sin(u*4)*.53+[0,.29,.06,.17][i]+.09*sin(t*.42+i)))+r*.06*i;
+  const s=max(r,58)*[.123,.09,.075,.051][i],lift=sin(t*1.68+i*2)*.37-.3;
+  a.save();a.globalAlpha=(1-night)*min(1,u*9,(1-u)*9)*min(1,max(0,(ox/w-(w<481?0:w<781?.51:.43))*30))*.92;a.translate(ox,oy);a.scale(s,s);a.rotate(.14*sin(t*.63+i));
+  a.beginPath();a.moveTo(-1,lift);a.quadraticCurveTo(-.43,lift-.16,0,-.03);a.quadraticCurveTo(.42,lift-.23,1,lift-.13);
+  a.quadraticCurveTo(.44,lift-.08,0,.16);a.quadraticCurveTo(-.41,lift-.02,-1,lift);a.fill();a.restore();
+ }
+ a.globalAlpha=1;
+}
+
+const tabs=[...document.querySelectorAll('nav>button[aria-pressed]')];
+tabs.forEach((el,n)=>el.onclick=()=>{
+ tabs.forEach(b=>b.setAttribute('aria-pressed',el===b));
+ $('main h2').textContent=n?el.textContent:'最近更新';
+ $('#post').hidden=n===2;$('.item.project').hidden=n===1;
+ $('.item.project').style.paddingTop=n===2?'0':'';
+ if(n&&$('main').getBoundingClientRect().bottom>innerHeight)$('main').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
+});
+const toggle=$('#toggle'),phase=$('#phase'),periods=$('#periods'),options=[...periods.children];
+const symbols=[
+ '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
+ '<path d="M2 17h20M5 20h14M6 17a6 6 0 1 1 12 0M12 8V2m-3 3 3-3 3 3M3 10l2 2m16-2-2 2"/>',
+ '<circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>',
+ '<path d="M2 17h20M5 20h14M6 17a6 6 0 1 1 12 0M12 2v6M9 5l3 3 3-3M3 10l2 2m16-2-2 2"/>',
+ '<path d="M20.8 15A9 9 0 0 1 9 3.2 9 9 0 1 0 20.8 15Z"/>'
+];
+function updateChoice(){
+ options.forEach((b,i)=>{
+  const active=b.dataset.id===mode;b.setAttribute('aria-pressed',active);
+  if(active){$('#symbol').innerHTML=symbols[i];phase.title='切换时段 · '+b.textContent;phase.setAttribute('aria-label',phase.title)}
+ });
+}
+function choose(id){
+ mode=id;updateChoice();
+ const goal=target();blend=null;
+ if(!reduce.matches&&playing&&visible&&!reading&&weights.some((v,i)=>abs(v-goal[i])>.001)){
+  goal.forEach((v,i)=>{if(v)scene(i)});
+  blend={from:weights.slice(),to:goal,start:performance.now()};
+ }else compose(goal);
+ sync();
+}
+function show(open){
+ periods.hidden=!open;phase.setAttribute('aria-expanded',open);
+ if(open)$('#periods [aria-pressed=true]').focus({preventScroll:true});
+}
+phase.onclick=()=>show(periods.hidden);
+options.forEach(b=>b.onclick=()=>{show(false);phase.focus({preventScroll:true});choose(b.dataset.id)});
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.choice'))show(false)});
+document.addEventListener('focusin',e=>{if(!e.target.closest('.choice'))show(false)});
+document.addEventListener('keydown',e=>{
+ if(!periods.hidden){
+  if(e.key==='Escape'){show(false);phase.focus()}
+  if(['ArrowUp','ArrowDown'].includes(e.key)){
+   e.preventDefault();options[(options.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:4))%5].focus()
+  }
+ }else if(e.key==='Escape'&&reading)$('#back').click();
+});
+const demo=$('#demo'),amount=$('#amount'),freeze=$('#freeze');
+function chart(){
+ if(!reading)return;
+ const width=demo.clientWidth,height=demo.clientHeight,ratio=min(2,devicePixelRatio);
+ if(demo.width!==Math.round(width*ratio)||demo.height!==Math.round(height*ratio)){
+  demo.width=Math.round(width*ratio);demo.height=Math.round(height*ratio)
+ }
+ const ctx=demo.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
+ const ink=getComputedStyle(document.body).getPropertyValue('--warm');
+ ctx.strokeStyle=ink;ctx.globalAlpha=.35;ctx.beginPath();ctx.moveTo(0,height/2);ctx.lineTo(width,height/2);ctx.stroke();
+ ctx.globalAlpha=1;ctx.beginPath();
+ for(let i=0;i<=width;i++){
+  const x=i/width*PI*4,dy=sin(x-graphTime)+amount.value/100*sin(2.7*x+1.4*graphTime);
+  ctx.lineTo(i,height*(.5-dy*.206))
+ }
+ ctx.lineWidth=2;ctx.stroke();ctx.lineTo(width,height);ctx.lineTo(0,height);ctx.closePath();
+ ctx.globalAlpha=.11;ctx.fillStyle=ink;ctx.fill()
+}
+amount.oninput=()=>{$('output').textContent=amount.value+'%';chart()};
+freeze.onclick=()=>{graphOn=!graphOn;sync()};
+function tick(now){
+ if(!prev)prev=now;
+ if(now-prev>=31){
+  const dt=min(75,now-prev)*.001;prev=now;
+  if(reading){graphTime+=dt;chart()}
+  else{
+   if(playing)t+=dt;
+   if(blend){
+    const u=smooth((now-blend.start)/1350);
+    compose(blend.from.map((v,i)=>v*(1-u)+blend.to[i]*u));
+    if(u===1)blend=null;
+   }else draw()
+  }
+ }
+ frame=requestAnimationFrame(tick);
+}
+function sync(){
+ cancelAnimationFrame(frame);prev=0;
+ toggle.classList.toggle('off',!playing);
+ toggle.title=playing?'暂停动画':'播放动画';toggle.setAttribute('aria-label',toggle.title);
+ freeze.textContent=graphOn?'暂停':'播放';
+ if(!document.hidden&&(reading?graphOn:playing&&visible))frame=requestAnimationFrame(tick);
+}
+toggle.onclick=()=>{
+ playing=!playing;
+ if(!playing&&blend){compose(blend.to);blend=null}
+ sync()
+};
+reduce.onchange=()=>{playing=graphOn=!reduce.matches;if(!playing&&blend){compose(blend.to);blend=null}sync()};
+function clock(){
+ if(!document.hidden&&mode==='auto'&&!blend&&target().some((v,i)=>v!==weights[i]))choose('auto');
+}
+setInterval(clock,30000);document.addEventListener('visibilitychange',()=>{clock();sync()});
+new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(air);
+new ResizeObserver(()=>{if(!reading&&(w!==land.clientWidth||h!==land.clientHeight))size()}).observe(land);
+new ResizeObserver(chart).observe(demo);
+let scrollTopSaved=0,opened=false;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+$('#post').addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey)opened=true});
+$('#back').onclick=()=>{
+ if(opened)history.back();
+ else{history.replaceState(null,'',location.href.split('#')[0]);route()}
+};
+function route(){
+ const next=location.hash==='#canvas-sea';
+ if(next===reading)return;
+ if(next)scrollTopSaved=window.scrollY;
+ reading=next;show(false);
+ if(blend){compose(blend.to);blend=null}
+ $('#home').hidden=reading;$('#reader').hidden=!reading;
+ document.title=reading?'用 Canvas 画一片会动的海 · Sounio':'Sounio';
+ if(reading){
+  graphOn=playing;window.scrollTo(0,0);$('.copy h1').focus({preventScroll:true});chart()
+ }else{
+  opened=false;
+  if(w!==land.clientWidth||h!==land.clientHeight)size();else draw();
+  window.scrollTo(0,scrollTopSaved);$('#post').focus({preventScroll:true})
+ }
+ sync()
+}
+window.addEventListener('hashchange',route);
+updateChoice();size();route();sync();
+</script></body></html>
