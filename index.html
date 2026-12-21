@@ -18,24 +18,40 @@ a:hover,button:hover{color:var(--link)}#toggle{width:44px;margin:0 -13px 0 -14px
 #toggle:before{content:"";width:6px;height:13px;border-inline:2px solid currentColor}
 #toggle.off:before{width:0;height:0;border:7px solid transparent;border-right:0;border-left:11px solid}
 header h1{margin:0 0 0 -.046em;position:absolute;top:40%;transform:translateY(-50%);font:normal clamp(90px,12.5vw,216px)/1.08 var(--book);letter-spacing:-.042em}
-main{padding:clamp(42px,4.5vw,85px) 0 72px;display:grid;grid-template-columns:26% 1fr}
+main{padding:clamp(42px,4.5vw,85px) 0 72px;display:grid;grid-template-columns:24% minmax(0,1fr)}
 h2{margin:0;font:normal 29px/1.4 var(--book);letter-spacing:.04em}
-.item{display:grid;width:100%;grid-template-columns:auto 1fr auto auto;align-items:baseline;text-align:left;gap:clamp(18px,3vw,52px);padding:24px 0;border-bottom:1px solid var(--rule)}
-.item:first-child{padding-top:0}.item[hidden]{display:none}
-time,.item small,footer{font-size:14px;color:var(--muted)}
+#notes h2{font:normal clamp(18px,1.42vw,23px)/1.5 var(--book);letter-spacing:.105em;padding-top:.27em}
+#notes ul{margin:0;padding:0;list-style:none}
+#notes li{position:relative;border-bottom:1px solid var(--rule)}
+.item{display:grid;position:relative;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:clamp(18px,2.6vw,46px);padding:clamp(20px,1.95vw,32px) 0}
+#notes li:first-child .item,#notes li[hidden]+li .item{padding-top:0}
+.item strong{font:normal clamp(22px,1.98vw,34px)/1.42 var(--book);letter-spacing:.012em;text-wrap:pretty;overflow-wrap:anywhere}
+.item .details{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--muted);letter-spacing:.06em;white-space:nowrap}
+time,footer{font-size:14px;color:var(--muted)}
 time{font:15px Georgia,serif;font-variant-numeric:tabular-nums}
-strong{font:normal clamp(20px,1.65vw,30px)/1.55 var(--book);letter-spacing:.012em}
-i{font:22px Georgia,serif;color:var(--warm);transition:transform .35s}
-.item:hover i{transform:translateX(4px)}
+.item time{font:14px/1.5 "Times New Roman",serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:.065em}
+.item time::before{content:'';display:inline-block;height:.8em;border-left:1px solid var(--rule);margin-right:16px;vertical-align:-.04em}
+.item svg{width:24px;height:24px;stroke:var(--warm);stroke-width:1.3;fill:none;transition:transform .36s ease}
+.item::after{content:'';position:absolute;bottom:-1px;left:0;height:1px;width:min(145px,36%);background:var(--warm);transform:scaleX(0);transform-origin:0 0;transition:transform .42s ease}
+.item:is(:hover,:focus-visible){color:var(--link)}
+.item:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+.item:is(:hover,:focus-visible) svg{transform:translateX(4px)}
+.item.project:is(:hover,:focus-visible) svg{transform:translate(3px,-3px)}
 footer{justify-content:space-between;padding:22px 0 28px;border-top:1px solid var(--rule)}
 footer span{font:italic 17px var(--book)}
 @media(max-width:780px){
 .wrap{width:87%}nav{font-size:14px;gap:22px;height:70px}nav a{font-size:15px}
 header{height:clamp(402px,78vw,496px)}header h1{top:35%;font-size:17vw}
-main{display:block;padding:36px 0 58px}h2{font-size:24px;margin-bottom:25px}
-.item{grid-template-columns:auto 1fr auto;gap:4px 18px;padding:20px 0}
-.item small,time{font-size:13px}.item strong{grid-area:2/1/3/3}.item i{grid-area:2/3}footer{font-size:13px}
+main{display:block;padding:38px 0 54px}#notes h2{font-size:17px;padding:0;margin-bottom:26px}
+.item{padding:21px 0;gap:14px}.item strong{font-size:clamp(21px,3.5vw,25px)}footer{font-size:13px}
 }
+@media(max-width:780px){
+.item{grid-template-columns:minmax(0,1fr) 22px;gap:8px 12px}
+.item .details{grid-column:1;gap:12px;font-size:12px}
+.item time{font-size:13px}.item time::before{margin-right:12px}
+.item svg{grid-area:1/2;width:21px}
+}
+@media(max-width:359px){.item strong{font-size:19px}}
 @media(max-width:480px){header h1{font-size:23vw;top:33%}nav{gap:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 [hidden]{display:none!important}
@@ -50,9 +66,6 @@ body{--link:#9b4329}
 #periods button[aria-pressed=true]:after{content:'✓';margin-left:auto;color:var(--link)}
 #periods button:hover{background:var(--rule)}#periods button:not(:first-child):before{content:'';width:12px;height:12px;background:var(--disc);border-radius:50%}
 [data-id=dawn]{--disc:#eea078}[data-id=day]{--disc:#dda043}[data-id=dusk]{--disc:#c46243}[data-id=night]{--disc:#634038}
-.item small{font-size:13px;letter-spacing:.06em}
-.item time{font-variant-numeric:lining-nums tabular-nums;letter-spacing:.025em}
-.item:hover i{transform:translate(4px,0)}.project:hover i{transform:translate(3px,-3px)}
 @media(max-width:780px){#toggle{margin-left:-19px}#phase{margin:0 -10px}nav{gap:18px}}
 @media(max-width:374px){nav{gap:12px;font-size:13px}#toggle{margin-left:-15px}}
 .bar{border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;margin:0 auto;width:min(88%,1120px);height:76px}
@@ -98,10 +111,18 @@ header::after{content:"";pointer-events:none;position:absolute;inset:0;z-index:-
 </div></div><button id="toggle" aria-label="暂停动画"></button></nav>
 <h1>Sounio</h1></div></header>
 <main class="wrap" id="notes"><h2 aria-live="polite">最近更新</h2>
-<div>
-<a class="item" id="post" href="#canvas-sea"><time datetime="2026-12-17">2026.12.17</time><strong>用 Canvas 画一片会动的海</strong><small>文章</small><i>→</i></a>
-<a class="item project" target="_blank" rel="noopener" href="/tidelines/"><time datetime="2026-12-17">2026.12.17</time><strong>汐间 · 海岸自然小刊</strong><small>作品</small><i>↗</i></a>
-</div></main>
+<ul role="list" aria-label="内容目录">
+<li><a class="item" id="post" href="#canvas-sea">
+ <strong>用 Canvas 画一片会动的海</strong>
+ <span class="details">文章<time datetime="2026-12-17">2026.12.17</time></span>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h21m-7-7 7 7-7 7"/></svg>
+</a></li>
+<li><a class="item project" target="_blank" rel="noopener" href="/tidelines/">
+ <strong>汐间 · 海岸自然小刊</strong>
+ <span class="details">作品<time datetime="2026-12-17">2026.12.17</time></span>
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M9 4h11v11"/></svg>
+</a></li>
+</ul></main>
 <footer class="wrap"><span>© Sounio</span><a href="/old/" target="_blank" rel="noopener">旧博客 ↗</a></footer></div>
 <article hidden id="reader">
 <div class="bar"><button id="back">←　返回</button><span>Sounio</span></div>
@@ -296,11 +317,74 @@ function size(){
  grain.putImageData(texture,0,0);
  seed=5648;
  stars=Array.from({length:floor(w*.085)},()=>[rnd()*w,rnd()*y*.84,.28+rnd()**3*1.05,rnd()*PI*2]);
- swells=Array.from({length:floor(w*2.7)},()=>{
-  const q=rnd()**1.75,px=rnd()*w;
-  return [px,q,(.29+q)*(3+rnd()**2*38),rnd()*6.28,rnd(),rnd()];
+ // Sample the water in rows. Distant crests are closer and finer.
+ const depth=h-y;
+ const count=Math.round(min(112,depth*.58));
+ swells=Array.from({length:count},(_,j)=>{
+  const z=(j+.5)/count,q=z**1.56,spacing=(depth/count)*1.56*z**.56;
+  const step=6+q*22,segments=[];
+  for(let px=-step;px<w+step;px+=step*(.35+rnd()*1.45)){
+   const len=step*(.32+1.6*rnd()**2);
+   segments.push([px,len,.3+rnd()*.7,rnd()*.98]);
+  }
+  const spans=[];
+  for(let left=-18;left<w+18;){
+   const length=(26+q*65)*(1.05+rnd()*1.75);
+   spans.push([left,length,rnd(),rnd()*PI*2]);left+=length;
+  }
+  return {q,spacing,phase:rnd()*PI*2,strength:rnd(),segments,spans}
  });
  compose(weights||target());
+}
+// The reflected coastline breaks along crests. All strokes in a row
+// share its slow swell, with shorter ripples travelling across it.
+function water(dawn,day,dusk,night){
+ const depth=h-y,altitude=(y-orbY)/r;
+ const width=orbR*(.86-.18*(altitude-1)),ink=rgb(colors[8]);
+ const glimmer=rgb(mix(colors[4],[255,237,190],.62));
+ const fade=1-.25*dawn-.15*day+.15*dusk;
+ a.save();a.beginPath();a.rect(0,y+.6,w,depth);a.clip();
+ for(const {q,spacing,phase,strength,segments,spans} of swells){
+  const z=q*depth,angle=t*.64-31*sqrt(q)+.49*sin(q*41+t*.38);
+  const heave=sin(angle)+.47*sin(angle*1.63-phase+t*.08);
+  const crest=y+z+heave*spacing*.57;
+  const drift=(.23+q)*(sin(phase+t*.49)*13+heave*8);
+  const stretch=.89+.16*heave+.09*sin(t*.25+phase);
+  const src=(y-2-z*stretch)*d;
+  const taper=(1-q)**2;
+  if(q<.7)for(const [left,length,sheen,delay] of spans){
+   const ripple=sin(1.6*angle+delay+.42*t);
+   const fleck=crest+spacing*.59*ripple;
+   const sx=left-drift-ripple*(1+q*17);
+   const srcY=src+(ripple+sheen-.5)*(2+q*11)*d;
+   a.globalAlpha=(.19+strength*.21)*taper*(1-night*.25)*(.4+.6*sheen)*clamp((.7-q)*5);
+   a.drawImage(land,sx*d,srcY,length*d,max(1,spacing*d*.92),left,fleck,length,max(.6,spacing*(.36+sheen*.61)));
+  }
+  const axis=x+width*((.08+q*.15)*heave+.12*sin(phase+t*.47));
+  const spread=width*(.62+q*.3)*(.72+strength*.48)+4;
+  const flash=(.54+.46*sin(phase+angle*.8))*(1-.89*q)*fade;
+  for(const [px,len,weight,v] of segments){
+   const slope=sin(px*.036+angle*1.15+v*.81);
+   const offset=px+drift*.5+len*.28*slope;
+   const dist=(offset+.5*len-axis)/spread;
+   const light=abs(dist)<2.4?exp(-dist*dist*1.65):0;
+   const intensity=(.15+.85*weight)*(.7+.3*slope);
+   const alpha=(.22*(1-night*.64)*taper+light*flash*1.45)*intensity;
+   if(alpha<.024)continue;
+   const yy=crest+spacing*(.46*slope+v*.52);
+   const l=len*(.82+.21*slope+.18*heave);
+   const thick=(.52+spacing*.49)*(.42+.74*weight)*(.72+light*.56);
+   a.fillStyle=ink;a.globalAlpha=min(.88,alpha);
+   a.beginPath();a.moveTo(offset,yy);
+   a.quadraticCurveTo(offset+l*.64,yy-thick,offset+l,yy+thick*.1*slope);
+   a.quadraticCurveTo(offset+l*.31,yy+thick*.76,offset,yy);a.fill();
+   if(light>.21&&v>.52){
+    a.fillStyle=glimmer;a.globalAlpha=min(.92,alpha*(night?1.3:.83));
+    a.fillRect(offset+l*.23,yy-thick*.72,l*.56,.55+q*.85)
+   }
+  }
+ }
+ a.restore()
 }
 function draw(){
  a.clearRect(0,0,w,h);
@@ -322,23 +406,7 @@ function draw(){
    a.fillStyle=mist;a.globalAlpha=dawn*.58;a.fillRect(-w*.36,-w*.36,w*.72,w*.72);a.restore();
   }
  }
- // Draw broken reflections of the ridges with finer lines near the horizon.
- const base=h-y;
- for(let j=0;j<76;j++){
-  const q=(j+.5)/76,z=q*q*base,shift=sin(j*4.2+t*.73)*q*14+sin(t*.56+j*17)*4;
-  a.globalAlpha=(.28-.12*night)*(1-q)**2*(.65+.35*sin(j*17+t*.53));
-  a.drawImage(land,0,max(0,(y-z*.96-3-1.8*sin(j+t*.76))*d),land.width,2*d,shift,y+1+z,w,.75+q*2);
- }
- a.fillStyle=rgb(colors[8]);
- for(const [px,q,len,p,b,c] of swells){
-  const z=1+q*base,phase=t*.75-q*24+sin(.026*px+t*.23)+p*.31;
-  const glint=exp(-(((px-x+sin(q*72+t*.76)*r*.25)/(r*(.9-.31*q)))**2));
-  const alpha=(.11+.6*glint)*(.24+.76*b)*(.61+.39*sin(phase*2+p))*(1-q*q);
-  a.globalAlpha=min(1,alpha*1.85);
-  const xx=px+sin(phase)*len*.44,yy=y+z+q*3*cos(phase),l=len*(.73+.32*sin(phase+p)),th=(.32+c*1.1)*(1+q)*(.84+glint*.51);
-  a.beginPath();a.moveTo(xx,yy);a.quadraticCurveTo(xx+l*.62,yy-th,xx+l,yy+th*.11);
-  a.quadraticCurveTo(xx+l*.38,yy+th*1.5,xx,yy);a.fill();
- }
+ water(dawn,day,dusk,night);
  a.fillStyle='#4b2c21';
  for(let i=0;i<4;i++){
   const u=(t/69+.17)%1,ox=w*(w<481?.255+.72*u:w<781?.535+.43*u:.464+.5*u)-r*[0,.37,.91,1.24][i];
@@ -377,8 +445,8 @@ const tabs=[...document.querySelectorAll('nav>button[aria-pressed]')];
 tabs.forEach((el,n)=>el.onclick=()=>{
  tabs.forEach(b=>b.setAttribute('aria-pressed',el===b));
  $('main h2').textContent=n?el.textContent:'最近更新';
- $('#post').hidden=n===2;$('.item.project').hidden=n===1;
- $('.item.project').style.paddingTop=n===2?'0':'';
+ $('#post').parentElement.hidden=n===2;
+ $('.item.project').parentElement.hidden=n===1;
  if(n&&$('main').getBoundingClientRect().bottom>innerHeight)$('main').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
 });
 const toggle=$('#toggle'),phase=$('#phase'),periods=$('#periods'),options=[...periods.children];
