@@ -69,6 +69,20 @@ input{accent-color:var(--link);flex:1;min-width:45px;cursor:pointer}
 pre{font:14px/1.9 Menlo,monospace;overflow:auto;background:color-mix(in srgb,var(--warm) 7%,transparent);padding:1.5em;border-left:2px solid var(--warm)}
 @media(max-width:550px){.copy{font-size:16px}.adjust{gap:10px;font-size:13px}.adjust button{padding-right:10px}pre{font-size:12px}footer{padding-bottom:36px}}
 @media(prefers-reduced-motion:no-preference){.copy{animation:in .44s ease-out}@keyframes in{from{opacity:0;transform:translateY(5px)}}}
+/* The sheet and the ink are separate. The texture always moves with the text. */
+body{position:relative;isolation:isolate}
+body::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:5;background:var(--fibres) repeat;background-size:336px 336px;opacity:.072}
+#home{--turn:0;--lift:0px;--ink-scale:0;--echo:0}
+header{min-height:min(73svh,930px)}
+header h1{pointer-events:none}
+header canvas{mask-image:linear-gradient(#000 58%,rgba(0,0,0,.96) 73%,transparent 100%)}
+header::after{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 32%,var(--paper) 84%);opacity:var(--turn)}
+#notes{position:relative;transform:translateY(var(--lift))}
+#notes::before,#notes::after{content:"";position:absolute;top:clamp(16px,1.6vw,28px);background:var(--warm);pointer-events:none}
+#notes::before{height:1px;left:0;right:0;opacity:.52;transform-origin:var(--axis,78%) center;transform:scaleX(var(--ink-scale))}
+#notes::after{width:9px;height:9px;left:var(--axis,78%);border-radius:50%;transform:translate(-50%,-45%) scale(var(--echo));box-shadow:0 0 0 6px var(--paper)}
+@media(max-width:780px){header{min-height:min(65svh,740px)}#notes::before,#notes::after{top:9px}}
+@media(prefers-reduced-motion:reduce){#notes{transform:none}header::after{opacity:0}}
 </style></head>
 <body>
 <div id="home">
@@ -143,6 +157,25 @@ function target(){
  const date=new Date();
  return mode==='auto'?atTime(date.getHours()+date.getMinutes()/60):keys.map(id=>+(id===mode));
 }
+function makePaper(){
+ const tile=document.createElement('canvas'),n=672;
+ tile.width=tile.height=n;
+ const ctx=tile.getContext('2d'),pixels=ctx.createImageData(n,n);
+ seed=61929;
+ for(let i=0;i<pixels.data.length;i+=4){
+  const v=rnd()+rnd()-1,light=v>0;
+  pixels.data[i]=light?255:85;pixels.data[i+1]=light?243:51;
+  pixels.data[i+2]=light?213:23;pixels.data[i+3]=abs(v)*155;
+ }
+ ctx.putImageData(pixels,0,0);
+ for(let k=0;k<1950;k++){
+  const ox=rnd()*n,oy=rnd()*n,angle=PI*rnd(),len=2+22*rnd()**3;
+  const dx=cos(angle)*len,dy=sin(angle)*len;
+  ctx.lineWidth=.35+1.55*rnd();ctx.strokeStyle=rnd()<.58?'#4922088a':'#fff7e5ad';
+  ctx.beginPath();ctx.moveTo(ox,oy);ctx.quadraticCurveTo(ox+dx*.48+1.5,oy+dy*.51-1,ox+dx,oy+dy);ctx.stroke();
+ }
+ tile.toBlob(blob=>{if(blob)document.body.style.setProperty('--fibres','url('+URL.createObjectURL(blob)+')')})
+}
 function scene(id){
  if(cache[id])return cache[id];
  const pic=document.createElement('canvas');pic.width=land.width;pic.height=land.height;
@@ -179,7 +212,25 @@ function scene(id){
   path.lineTo(side?w-len:len,base);path.closePath();
   const wash=ctx.createLinearGradient(0,y-H*h,0,y);
   wash.addColorStop(0,rgb(ink));wash.addColorStop(1,rgb(mix(ink,night?paper:haze,id===0?.46:night?.21:.11)));
+  // Two offset impressions around a shared cut, then a translucent shadow plate.
+  const sideSign=side?-1:1,spread=(.95+.65*depth)*min(1,w/750+.3);
+  ctx.save();ctx.translate(spread*sideSign,-.8*spread);
+  ctx.fillStyle=rgb(mix(ink,haze,.46),.68);ctx.fill(path);ctx.restore();
   ctx.save();ctx.fillStyle=wash;ctx.fill(path);ctx.clip(path);
+  ctx.save();ctx.translate(-sideSign*spread*3,spread*2.1);
+  ctx.fillStyle=rgb(mix(ink,night?paper:[86,31,18],.44),.38);ctx.fill(path);ctx.restore();
+  // Fine, uneven lines follow the slope of the mountain in the foreground.
+  ctx.save();
+  ctx.strokeStyle=rgb(night?far:paper,.115+.038*depth);
+  ctx.lineWidth=.57;
+  for(let k=0;k<len;k+=3.15){
+   const off=1.9*sin(k*.15+phase)+3*sin(k*.063);
+   const ox=side?w-k:k,dx=(.4+.22*sin(.031*k+phase))*H*h*sideSign;
+   ctx.beginPath();ctx.moveTo(ox,base-H*h);
+   ctx.bezierCurveTo(ox+dx*.25,base-H*h*.42,ox+dx*.6+off,base-H*h*.2,ox+dx+off,base);
+   ctx.stroke();
+  }
+  ctx.restore();
   ctx.strokeStyle=rgb(night?paper:near,.052);
   for(let k=0;k<len*.82;k++){
    const u=rnd(),s=side?-1:1,ox=side?w-u*len:u*len,oy=y-H*h*rnd(),dx=s*(.1+rnd())*r;
@@ -300,6 +351,28 @@ function draw(){
  a.globalAlpha=1;
 }
 
+// The water fades first. A single dot picks up its reflection above the index.
+const home=$('#home'),notes=$('#notes');
+let scrollFrame=0;
+function updateScrollScene(){
+ scrollFrame=0;
+ if(reading)return;
+ const available=max(1,document.documentElement.scrollHeight-innerHeight);
+ const p=reduce.matches||!playing?0:clamp(scrollY/min(available,h*.48,265));
+ const rect=notes.getBoundingClientRect();
+ const axis=clamp((x-rect.left)/rect.width);
+ home.style.setProperty('--axis',(100*axis).toFixed(2)+'%');
+ home.style.setProperty('--turn',(.84*smooth(p)).toFixed(4));
+ home.style.setProperty('--lift',(-min(15,h*.022)*smooth(p)).toFixed(2)+'px');
+ home.style.setProperty('--ink-scale',smooth((p-.18)/.82).toFixed(4));
+ home.style.setProperty('--echo',smooth(p/.56).toFixed(4));
+}
+function scheduleScroll(){
+ if(!scrollFrame&&!reading)scrollFrame=requestAnimationFrame(updateScrollScene)
+}
+addEventListener('scroll',scheduleScroll,{passive:true});
+addEventListener('resize',scheduleScroll);
+new ResizeObserver(scheduleScroll).observe(home);
 const tabs=[...document.querySelectorAll('nav>button[aria-pressed]')];
 tabs.forEach((el,n)=>el.onclick=()=>{
  tabs.forEach(b=>b.setAttribute('aria-pressed',el===b));
@@ -384,6 +457,7 @@ function tick(now){
  frame=requestAnimationFrame(tick);
 }
 function sync(){
+ scheduleScroll();
  cancelAnimationFrame(frame);prev=0;
  toggle.classList.toggle('off',!playing);
  toggle.title=playing?'暂停动画':'播放动画';toggle.setAttribute('aria-label',toggle.title);
@@ -428,5 +502,5 @@ function route(){
  sync()
 }
 window.addEventListener('hashchange',route);
-updateChoice();size();route();sync();
+makePaper();updateChoice();size();route();sync();
 </script></body></html>
