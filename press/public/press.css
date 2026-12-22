@@ -68,8 +68,8 @@ footer{gap:28px}footer span{margin-right:auto}
  .lab figcaption{font-size:18px}.lab label{gap:9px}.key{gap:8px 12px;font-size:12px}
  #notes{padding-bottom:8px}.shore{padding:12px 0 20px}
 }
-@media(max-width:480px){nav{gap:14px}#find{margin-right:-12px}footer span{font-size:16px}}
-@media(max-width:359px){nav{gap:10px}.lead p:first-child{gap:10px;font-size:12px}footer{gap:13px}}
+@media(max-width:480px){nav{gap:12px}#find{margin-right:-12px}footer span{font-size:16px}}
+@media(max-width:359px){nav{gap:8px}.lead p:first-child{gap:10px;font-size:12px}footer{gap:13px}}
 .plates,.lead{background-color:var(--paper)}
 #seaLink{z-index:1}
 .dark #bank{filter:brightness(2.3) saturate(.8)}
