@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>写作台 · Sounio</title>
+<link rel="stylesheet" href="/studio/static/desk.css">
+<script src="/studio/static/desk.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="{{site}}">Sounio</a><span>写作台</span>
+{% if signed %}<button id="logout">退出登录</button>{% else %}<a href="{{site}}">返回首页 ↗</a>{% endif %}</header>
+{% if not signed %}
+<main class="welcome">
+<div class="print" aria-hidden="true"><img src="/studio/static/iris.webp" alt=""></div>
+<form id="login">
+<h1>登录写作台</h1>
+<label for="password">管理密钥</label>
+<input id="password" type="password" name="password" autocomplete="current-password" required>
+<button class="solid">登录</button>
+<p role="status" id="message">登录后可在这台设备上写作 12 小时。</p>
+</form></main>
+{% else %}
+<main class="desk">
+<aside>
+<div class="line"><h2>我的稿件</h2><button id="create">＋ 新建</button></div>
+<input type="search" id="filter" placeholder="查找稿件" aria-label="查找稿件">
+<nav id="shelf"></nav>
+</aside>
+<section class="page">
+<div class="line actions">
+<button id="shelfButton">稿件</button><span role="status" id="message"></span>
+<button id="save">保存</button><button id="preview">预览</button><button class="solid" id="publish">发布</button>
+</div>
+<div id="write">
+<div class="meta">
+<select id="kind" aria-label="分类"><option>文章</option><option>作品</option><option>近况</option></select>
+<input id="tag" maxlength="24" placeholder="添加标签" aria-label="标签">
+<span id="count">0 字</span></div>
+<input id="title" placeholder="无题" aria-label="标题" maxlength="100">
+<textarea id="intro" rows="2" placeholder="写一段引言（选填）" aria-label="引言" maxlength="300"></textarea>
+<div class="line format">
+<button data-text="## 小标题">小标题</button><button data-text="**重点**">加粗</button><button data-text="> 引用">引用</button>
+<button data-text="[链接](https://)">链接</button><button id="code">代码</button><button id="image">插图</button>
+<input type="file" accept="image/jpeg,image/png,image/webp" id="photo" hidden></div>
+<textarea id="body" rows="14" maxlength="80000" placeholder="从这里开始写，支持 Markdown。" aria-label="正文"></textarea>
+</div>
+<article id="proof" hidden><small></small><h1></h1><p class="intro"></p><div class="prose"></div></article>
+<div class="line bottom"><a id="live" hidden target="_blank" rel="noopener">查看已发布版本 ↗</a>
+<button id="export">导出 Markdown</button><button id="withdraw" hidden>撤回发布</button><button id="discard" hidden>删除草稿</button></div>
+</section></main>
+{% endif %}
+</body></html>

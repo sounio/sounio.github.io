@@ -1,0 +1,24 @@
+name: sounio-desk
+services:
+  desk:
+    build: .
+    restart: unless-stopped
+    read_only: true
+    tmpfs: ["/tmp:size=16m"]
+    environment:
+      DESK_DIGEST: ${DESK_DIGEST:?configure the login verifier first}
+    ports: ["127.0.0.1:8003:8080"]
+    volumes: ["writing:/data"]
+    mem_limit: 192m
+    cpus: 0.55
+    pids_limit: 32
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/studio/health',timeout=4)"]
+      interval: 40s
+      start_period: 12s
+      timeout: 6s
+      retries: 3
+volumes:
+  writing:
