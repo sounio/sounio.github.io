@@ -693,6 +693,16 @@ function bank(){
   if(i%4===0){c.beginPath();c.ellipse(X+r,136-H,2.3,10,Math.atan2(r,H)*1.4,0,PI*2);c.fill()}
  }
 }
+// New posts are published independently. The static library stays usable offline.
+async function journal(){
+ const root=new URL('/studio/',document.querySelector('meta[name=sounio-api]').content);
+ const res=await fetch(new URL('index.json',root),{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+ if(!res.ok)throw Error('journal offline');
+ const entries=await res.json();
+ return entries.filter(n=>/^[0-9a-f]{20}$/.test(n.id)&&['文章','作品','近况'].includes(n.kind)).map(n=>({
+  ...n,url:new URL('read/'+n.id+'/',root).href,tag:n.tag||n.kind
+ }))
+}
 function catalogue(){
  const art=[...document.querySelectorAll('.plates img')];
  function select(id){art.forEach(el=>el.classList.toggle('show',el.dataset.id===id))}
@@ -715,11 +725,39 @@ function catalogue(){
   keep('entry',$('.plates .show')?.dataset.id||'')
  });
  const modal=$('#search'),query=modal.querySelector('input'),out=$('.results');
- let data;
+ let data,updates=[];
+ journal().then(rows=>{
+  updates=rows;
+  const active=tabs.findIndex(el=>el.getAttribute('aria-pressed')==='true');
+  for(const row of rows){
+   const li=document.createElement('li'), anchor=document.createElement('a');
+   li.dataset.kind=row.kind==='作品'?'作品':'文章';
+   li.dataset.id='news-'+row.id;
+   anchor.className=row.kind==='作品'?'item project':'item';
+   anchor.href=row.url;
+   const title=document.createElement('strong'),info=document.createElement('span'),time=document.createElement('time');
+   title.textContent=row.title;info.className='details';info.textContent=row.kind;
+   time.dateTime=row.date;time.textContent=row.date.replaceAll('-','.');
+   info.append(time);
+   anchor.append(title,info,document.querySelector('#notes .item svg').cloneNode(true));li.append(anchor);
+   notes.querySelector('ul').append(li);list.push(li);
+   const plate=row.kind==='作品'?'galatea':row.kind==='近况'?'canvas-sea':'iris';
+   const img=art.find(img=>img.dataset.id===plate).cloneNode();
+   img.dataset.id=li.dataset.id;img.classList.remove('show');art.push(img);$('.plates').append(img);
+   for(const evt of ['pointerenter','focusin'])li.addEventListener(evt,()=>select(li.dataset.id))
+  }
+  if(rows.length){
+   list.sort((a,b)=>b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime) ||
+    Number(b.dataset.id.startsWith('news-'))-Number(a.dataset.id.startsWith('news-')));
+   notes.querySelector('ul').append(...list);
+   filter(Math.max(0,active),false);
+   if(data)render()
+  }
+ }).catch(()=>{});
  function render(){
   const q=query.value.trim().toLowerCase();out.replaceChildren();
   if(!data)return;
-  for(const p of data){
+  for(const p of [...updates,...data]){
    if(![p.title,p.text,p.intro,p.tag].join(' ').toLowerCase().includes(q))continue;
    const a=document.createElement('a'),small=document.createElement('small');
    a.href=p.url;a.textContent=p.title;small.textContent=p.tag;a.append(small);out.append(a)
@@ -744,7 +782,17 @@ function catalogue(){
 makePaper();
 graphOn=playing;
 if(!reading||demo)size();else compose(target());
-if(reading){readScroll();chart()}else{
+if(reading){
+ readScroll();chart();
+ if(document.querySelector('[data-page=now]'))journal().then(entries=>{
+  const block=document.createElement('div');
+  for(const n of entries.filter(n=>n.kind==='近况')){
+   const line=document.createElement('p'),a=document.createElement('a');
+   a.textContent=n.title;a.href=n.url;line.append(n.date+'　',a);block.append(line)
+  }
+  $('.story').prepend(block)
+ }).catch(()=>{})
+}else{
  catalogue();
  window.sounioView=()=>{
   const light=target(),index=light.indexOf(max(...light));
