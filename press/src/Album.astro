@@ -1,0 +1,10 @@
+<dialog id="album" aria-labelledby="albumTitle">
+ <div class="album-top"><h2 id="albumTitle">云端画册</h2><button id="shut">关闭</button></div>
+ <canvas id="proof" aria-label="当前山水预览"></canvas>
+ <div class="album-line"><strong id="captionSky"></strong><button id="copySky">复制链接</button></div>
+ <small id="detailsSky">仅公开时段、配色和雨景设置。画册与实验台共用最近 20 条记录。</small>
+ <div class="album-line"><button id="saveSky" disabled>存入公共画册</button><span id="cloudNote" role="status"></span></div>
+ <div class="album-line recent"><h3>最近的山水</h3><button id="reloadSky">刷新</button></div>
+ <div id="prints"></div>
+</dialog>
+<script is:inline defer src="/album.js"></script>

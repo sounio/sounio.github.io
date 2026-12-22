@@ -1,6 +1,7 @@
 ---
 import Layout from '../Layout.astro'
 import Top from '../Top.astro'
+import Album from '../Album.astro'
 import {posts} from '../lib/library.js'
 ---
 <Layout>
@@ -14,9 +15,10 @@ import {posts} from '../lib/library.js'
 <ul role="list" aria-label="内容目录">{posts.map(p=><li data-kind={p.kind} data-id={p.id}>
 <a class:list={['item',{project:p.kind==='作品'}]} id={p.id==='canvas-sea'?'post':undefined} href={p.url}><strong style={'view-transition-name:head-'+p.id}>{p.title}</strong><span class="details">{p.kind}<time datetime={p.date}>{p.date.replaceAll('-','.')}</time></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h21m-7-7 7 7-7 7"/></svg></a></li>)}</ul>
 </main>
-<div class="shore wrap"><canvas width="880" height="180" id="bank" aria-hidden="true"></canvas><a href="/now/">最近在做 ↗</a></div>
+<div class="shore wrap"><canvas width="880" height="180" id="bank" aria-hidden="true"></canvas><button data-album aria-haspopup="dialog">云端画册 ↗</button><a href="/now/">最近在做 ↗</a></div>
 <footer class="wrap"><span>© Sounio</span><a href="https://github.com/sounio" target="_blank" rel="noopener">GitHub ↗</a><a href="/feed.xml">RSS</a><a href="/old/" target="_blank" rel="noopener">旧博客 ↗</a></footer>
 </div>
+<Album/>
 <dialog id="search" aria-label="搜索本站"><div class="query"><input type="search" aria-label="搜索文章与作品" placeholder="搜索文章与作品" autofocus/><button aria-label="关闭搜索">关闭</button></div><div class="results" aria-live="polite"></div></dialog>
-<noscript><style is:inline>#find,#phase,#toggle,nav button{display:none}#seaLink{opacity:1;pointer-events:auto}</style></noscript>
+<noscript><style is:inline>[data-album],#find,#phase,#toggle,nav button{display:none}#seaLink{opacity:1;pointer-events:auto}</style></noscript>
 </Layout>

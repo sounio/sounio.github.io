@@ -83,3 +83,35 @@ footer{gap:28px}footer span{margin-right:auto}
  header h1{width:clamp(142px,21vw,202px);top:40%}
  #skyTouch{top:60px}
 }
+.shore [data-album]{margin-left:auto;margin-right:clamp(14px,2.2vw,32px)}
+#periods>[data-album]{border-top:1px solid var(--rule);justify-content:space-between}
+#periods>[data-album]::before{display:none}
+#album{border:0;margin:auto;width:min(92vw,548px);max-height:88svh;background:var(--paper);color:var(--ink);padding:clamp(18px,3vw,32px);font-size:14px;overscroll-behavior:contain}
+#album::backdrop{background:#15152178;backdrop-filter:blur(4px)}
+body:has(#album[open]){overflow:hidden}
+.album-top,.album-line,#prints a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.album-top{margin-bottom:20px}
+#album h2{font:28px var(--book)}
+#proof{width:100%;display:block;max-height:27svh;object-fit:cover;object-position:center 62%}
+.album-line{margin-top:16px}
+#captionSky{font:18px/1.55 var(--book)}
+#detailsSky{display:block;margin-top:8px}
+#detailsSky,#cloudNote,#prints time{font-size:12px;color:var(--muted)}
+#album button{white-space:nowrap;min-height:32px;color:var(--link)}
+#album #saveSky{padding:7px 16px;background:var(--ink);color:var(--paper)}
+#album button:disabled{opacity:.63;cursor:default}
+#album h3{margin:0;font:18px var(--book)}
+.recent{margin-top:24px;padding-top:14px;border-top:1px solid var(--rule)}
+#prints{margin-top:10px;font-size:14px;color:var(--muted)}
+#prints a{padding:10px 0;justify-content:start;color:var(--ink)}
+#prints a:hover{color:var(--link)}
+#prints i{flex:none;width:17px;height:17px;background:linear-gradient(135deg,var(--sky) 50%,var(--shore) 50%);border-radius:50%}
+#prints time{margin-left:auto;white-space:nowrap;font:11px var(--mono)}
+@media(max-width:480px){
+ .shore canvas{width:38%}.shore{font-size:13px}
+ #captionSky{font-size:16px}#prints a{font-size:13px;flex-wrap:wrap}
+ #periods{right:-20px}
+}
+@media(max-width:359px){
+ .shore canvas{width:33%}#album{font-size:13px}#album #saveSky{padding-inline:10px}
+}

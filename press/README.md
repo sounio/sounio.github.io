@@ -45,3 +45,11 @@ npm run preview
 ## 素材
 
 插图以生成的自然史版画为底稿，山水和岸边由 Canvas 绘制。字标由 Newsreader 字形调整生成。字体及许可位于 public/fonts，封面生成使用同一套思源宋体子集，新增汉字可回退至系统字体。鸢尾花数据为 Fisher 的 Iris 数据集，取自 [scikit-learn](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/datasets/data/iris.csv)，可参阅 [UCI 数据说明](https://doi.org/10.24432/C56C76)。语音时序仅作原理模拟。
+
+## 云端画册与光线
+
+首页时钟可以选择清晨、白天、黄昏、深夜和四种配色。分享链接用 phase、palette、rain 三个参数还原预设，切换回「跟随本地时间」即可恢复自动变化。公开链接示例为 [朱红与群青的黄昏](https://sounio.github.io/?phase=dusk&palette=cobalt&rain=0)。
+
+画册由 src/Album.astro 和 public/album.js 实现，点击时钟菜单或页脚的「云端画册」时才访问实验台的 /api/echo。GET 读取最近记录，POST 只发送固定格式的公开场景参数。画面在浏览器重新绘制，不上传截图。相同预设在列表中合并显示。接口与实验台共用最近 20 条记录，没有用户账户和长期存档。链接可独立于记录使用。
+
+如果主机暂时不可用，仍可看文章、切换日夜和复制链接。提交超时请先刷新核对，页面不会自动重复写入。跨域访问需要后端允许 https://sounio.github.io，主机地址变动时请一并更新 Top.astro 的实验台链接和 album.js 的接口地址。离线版和本地预览默认未获跨域授权。
