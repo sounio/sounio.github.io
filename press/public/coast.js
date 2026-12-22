@@ -3,12 +3,12 @@ const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion:
 const {sin,cos,PI,abs,exp,sqrt,min,max,pow,floor}=Math;
 const land=$('#land')||document.createElement('canvas'),air=$('#air')||document.createElement('canvas'),g=land.getContext('2d'),a=air.getContext('2d');
 const keys=['dawn','day','dusk','night'];
-// paper, text, muted, horizon, disc, distant hills, middle, foreground, reflections, link
+// Paper, ink, muted, horizon, sun, far, middle, near, reflection, link, water, ripple, pine.
 const pal=[
- ['fff3e3','3a2823','775749','ffdbb7','eb9167','ebc2a5','d59077','a65f4b','d37b52','9b4026'],
- ['fdf9f0','33251f','715b50','faeed6','e6a047','ebcc9f','cc9263','985636','cf8642','984121'],
- ['fcf7ed','33251f','756156','ffe1b9','c46243','efbc96','d98156','a7462c','c46243','994221'],
- ['241b1a','f7ebda','d6bca9','975835','ffe3ad','955a44','623a32','3b2523','f1b578','ffba8d']
+ ['fff5e8','3a2823','775749','ffc89b','ef8056','ada3bb','c77c63','496a67','d37b52','9b4026','8ebdbc','407979','2f4642'],
+ ['fdf9ef','33251f','715b50','ffe5b1','eb982f','9caeb5','c89352','34655d','cf762b','984121','78b8ba','306e76','253f3c'],
+ ['fcf6e9','33251f','756156','ffc580','d95030','a28ba4','d47443','395854','cf522c','994221','91afb0','396d71','263c39'],
+ ['1d202d','f7ebda','d6bca9','b5654c','ffe3ad','85627c','63434e','263e46','f1b578','ffba8d','436376','8fa9b3','14282d']
 ].map(row=>row.map(hex=>hex.match(/../g).map(c=>parseInt(c,16))));
 const clamp=x=>max(0,min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
 const rgb=(c,alpha=1)=>'rgba('+c.map(Math.round).join(',')+','+alpha+')';
@@ -57,7 +57,7 @@ function coast(ctx,inkSet){
  seed=7923;
  function tree(X,Y,H,s){
   ctx.save();ctx.translate(X,Y);ctx.scale(s*H,H);
-  ctx.fillStyle=rgb(mix(near,night?paper:[50,27,19],.66));ctx.strokeStyle=ctx.fillStyle;
+  ctx.fillStyle=rgb(mix(near,inkSet[12],.85));ctx.strokeStyle=ctx.fillStyle;
   ctx.beginPath();ctx.moveTo(-.046,0);ctx.bezierCurveTo(-.05,-.45,.24,-.61,.15,-.93);ctx.bezierCurveTo(.29,-.59,.04,-.41,.041,0);ctx.fill();
   for(let j=0;j<8;j++){
    const cy=-.94+j*.078,dir=j%2?-1:1,dx=(j*.046+.09)*dir*(.6+rnd()),cx=.17+dx;
@@ -90,7 +90,7 @@ function coast(ctx,inkSet){
   g.addColorStop(0,rgb(c));g.addColorStop(1,rgb(mix(c,night?paper:haze,[.43,.19,.08][depth])));
   ctx.save();ctx.translate(dir*(depth+1)*.69,-1.35);ctx.fillStyle=rgb(mix(c,haze,.4),.69);ctx.fill(body);ctx.restore();
   ctx.save();ctx.fillStyle=g;ctx.fill(body);ctx.clip(body);
-  const shadow=night?paper:[67,30,22];
+  const shadow=night?paper:depth===2?inkSet[12]:[67,30,22];
   // The veins on each escarpment are laid out in clusters, not uniform strokes.
   for(let group=0;group<shape.length;group++){
    const u=group/(shape.length-1),px=xx(u),py=points[Math.round(maxJ*u)]-H*.04;
@@ -182,7 +182,11 @@ function scene(id){
  const ctx=pic.getContext('2d',{willReadFrequently:true});ctx.scale(pic.width/w,pic.height/h);
  const [paper,ink,mute,haze,sun,far,mid,near]=pal[id],night=id===3;
  const gradient=ctx.createLinearGradient(0,0,0,h);
- gradient.addColorStop(0,rgb(paper));gradient.addColorStop(.33,rgb(paper));gradient.addColorStop(.717,rgb(mix(paper,haze,[.84,.6,.35,.64][id])));gradient.addColorStop(.718,rgb(mix(paper,haze,night?.38:.3)));gradient.addColorStop(1,rgb(paper));
+ gradient.addColorStop(0,rgb(paper));gradient.addColorStop(.22,rgb(paper));
+ gradient.addColorStop(.717,rgb(mix(paper,haze,[.67,.52,.74,.62][id])));
+ gradient.addColorStop(.718,rgb(mix(paper,haze,.34)));
+ gradient.addColorStop(.762,rgb(mix(paper,pal[id][10],night?.54:.45)));
+ gradient.addColorStop(1,rgb(paper));
  ctx.fillStyle=gradient;ctx.fillRect(0,0,w+1,h+1);
 
 
@@ -209,8 +213,9 @@ function scene(id){
 function compose(vals){
  weights=vals;
  colors=pal[0].map((_,k)=>[0,1,2].map(i=>vals.reduce((sum,v,j)=>sum+v*pal[j][k][i],0)));
- const q=vals[3],dark=q>.57;
+ const q=vals[3],dark=q>.565;
  const tone=dark?pal[3]:pal[2],css=document.body.style;
+ css.setProperty('--pine',rgb(dark?tone[1]:mix(colors[12],[10,14,14],clamp(q*2))));
  css.setProperty('--paper',rgb(colors[0]));css.setProperty('--ink',rgb(dark?[255,251,242]:mix([40,26,21],[16,8,5],q)));
  css.setProperty('--muted',rgb(mix(tone[2],dark?[255,251,242]:[11,5,2],clamp(min(q,1-q)*2.6))));
  css.setProperty('--warm',rgb(dark?tone[8]:tone[4]));css.setProperty('--link',rgb(q>.3&&q<.8?(dark?[255,247,233]:[49,16,7]):tone[9]));
@@ -240,7 +245,7 @@ function compose(vals){
 function size(){
  w=reading?1060:land.clientWidth;h=reading?585:land.clientHeight;if(!w)return;d=min(2,max(1.3,devicePixelRatio),2880/w);
  for(const c of [land,air]){c.width=Math.round(w*d);c.height=Math.round(h*d);c.getContext('2d').scale(d,d)}
- cache=[];contour=new Float32Array(land.width+1).fill(h);y=Math.round(h*.717*d)/d;x=w*(style==="B"?.66:w<781?.724:.712);r=min(h*(w<781?.125:.156),w*.104)*(style==="B"?.66:1);
+ cache=[];contour=new Float32Array(land.width+1).fill(h);y=Math.round(h*.717*d)/d;x=w*(style==="B"?.66:w<781?.724:.712);r=min(h*(w<781?.128:.163),w*.104)*(style==="B"?.66:1);
  seed=3481;
  discGrain=document.createElement('canvas');discGrain.width=discGrain.height=Math.ceil(2*r*d);
  const grain=discGrain.getContext('2d'),texture=grain.createImageData(discGrain.width,discGrain.height);
@@ -276,7 +281,7 @@ function size(){
 function water(dawn,day,dusk,night){
  const breeze=1+.18*sin(t*.31);
  const depth=h-y,altitude=(y-orbY)/r;
- const width=orbR*(.86-.18*(altitude-1)),ink=rgb(colors[8]);
+ const width=orbR*(.86-.18*(altitude-1)),ink=rgb(colors[8]),rippleInk=rgb(colors[11]);
  const glimmer=rgb(mix(colors[4],[255,237,190],.62));
  const fade=1-.25*dawn-.15*day+.15*dusk;
  a.save();a.beginPath();a.rect(0,y+.6,w,depth);a.clip();
@@ -310,7 +315,7 @@ function water(dawn,day,dusk,night){
    const yy=crest+spacing*(.46*slope+v*.52);
    const l=len*(.82+.21*slope+.18*heave);
    const thick=(.52+spacing*.49)*(.42+.74*weight)*(.72+light*.56);
-   a.fillStyle=ink;a.globalAlpha=min(.88,alpha);
+   a.fillStyle=light>.12?ink:rippleInk;a.globalAlpha=min(.88,alpha);
    a.beginPath();a.moveTo(offset,yy);
    a.quadraticCurveTo(offset+l*.64,yy-thick,offset+l,yy+thick*.1*slope);
    a.quadraticCurveTo(offset+l*.31,yy+thick*.76,offset,yy);a.fill();
