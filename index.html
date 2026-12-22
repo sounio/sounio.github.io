@@ -2,6 +2,8 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sounio</title>
+<meta name="description" content="Sounio 的个人网站，记录软件实验、视觉创作和学习笔记。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle fill='%23c46243' cx='16' cy='16' r='15'/%3E%3C/svg%3E">
 <style>
 :root{--paper:#fcf7ed;--ink:#33251f;--warm:#c46243;--muted:#756156;--rule:#70311632;--book:Baskerville,"Times New Roman","Songti SC","Noto Serif CJK SC",serif}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.8 "PingFang SC","Microsoft Yahei",sans-serif}
@@ -96,59 +98,204 @@ header::after{content:"";pointer-events:none;position:absolute;inset:0;z-index:-
 #notes::after{width:9px;height:9px;left:var(--axis,78%);border-radius:50%;transform:translate(-50%,-45%) scale(var(--echo));box-shadow:0 0 0 6px var(--paper)}
 @media(max-width:780px){header{min-height:min(65svh,740px)}#notes::before,#notes::after{top:9px}}
 @media(prefers-reduced-motion:reduce){#notes{transform:none}header::after{opacity:0}}
+@font-face{font-family:Newsreader;src:url(fonts/roman.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:SounioSong;src:url(fonts/song.woff2) format('woff2');font-weight:400 500;font-display:swap}
+@font-face{font-family:Plex;src:url(fonts/mono.woff2) format('woff2');font-display:swap}
+:root{--book:Newsreader,SounioSong,'Songti SC','Noto Serif CJK SC',serif;--mono:Plex,monospace}
+body{font-family:'PingFang SC','Microsoft YaHei',system-ui,sans-serif;font-synthesis:none}
+header h1{font-weight:385;letter-spacing:-.045em;top:42%;font-size:clamp(100px,12.5vw,230px);font-optical-sizing:auto}
+nav a{font-family:Newsreader,serif;font-size:19px}
+.item time,.copy time,.lead time{font:12px var(--mono);letter-spacing:.01em}
+.item strong{font-weight:450;line-height:1.48;font-size:clamp(21px,1.81vw,29px)}
+#notes li:has(.item[hidden]){display:none}
+#notes li:not([hidden])~li:not([hidden]) .item{padding-top:clamp(20px,1.95vw,32px)}
+#notes li:not([hidden]):not(li:not([hidden])~li) .item{padding-top:0}
+footer span{font:18px var(--book)}.item time::before{vertical-align:-1px}
+#notes h2{font-weight:460;font-size:clamp(18px,1.44vw,23px)}
+#periods{z-index:4}#periods #rain{border-top:1px solid var(--rule)}#periods #rain:before{display:none}
+header{min-height:clamp(490px,69svh,840px)}
+header canvas{pointer-events:none}
+#skyTouch{position:absolute;inset:90px 0 4%;z-index:0;touch-action:pan-y}
+header nav{position:relative;z-index:2}
+body[data-style=B] header h1{font-size:clamp(94px,9.2vw,178px);font-weight:310;letter-spacing:-.015em;top:42%}
+body[data-style=C] header{width:min(87%,1360px);margin:auto;min-height:clamp(520px,74svh,860px)}
+body[data-style=C] header .wrap{width:100%}
+body[data-style=C] header canvas{height:65%;top:auto;bottom:0;mask-image:none}
+body[data-style=C] header h1{font-size:min(8vw,14svh);top:25%;letter-spacing:-.04em}
+body[data-style=C] header nav{border-bottom:1px solid var(--rule)}
+body[data-style=C] main,body[data-style=C] footer{width:min(87%,1360px)}
+body[data-style=C] header:after{top:35%}
+body[data-style=C] header:before{content:'文章与作品';position:absolute;right:0;top:24%;font:22px var(--book);letter-spacing:.15em}
+#reader{padding-bottom:80px}
+.bar{position:sticky;top:0;z-index:3;background:var(--paper);height:62px;width:100%;padding-inline:max(6%,(100% - 1240px)/2);font-size:14px}
+.bar a{font:25px var(--book);letter-spacing:-.04em;padding-top:5px}
+.bar:after{content:'';position:absolute;bottom:-1px;height:2px;background:var(--warm);left:0;width:var(--read,0%)}
+.lead,.story,.end{width:min(86%,720px);margin:auto}
+.lead{padding:clamp(38px,6.3vw,90px) 0 44px}
+.lead p:first-child{color:var(--muted);font-size:13px;letter-spacing:.04em;display:flex;gap:22px;align-items:center}
+.lead h1{font:450 clamp(32px,4.4vw,60px)/1.32 var(--book);letter-spacing:-.02em;text-wrap:balance;margin:22px 0;outline:none}
+.intro{font:420 clamp(18px,1.53vw,23px)/1.88 var(--book);text-wrap:pretty;margin:0;letter-spacing:.015em}
+.story,.step{font-size:17px;line-height:2;letter-spacing:.018em;text-wrap:pretty}
+.story p,.step p{margin:1.15em 0}
+.story h2,.step h2{font:450 clamp(23px,2vw,30px)/1.44 var(--book);margin:1.95em 0 .7em;scroll-margin-top:100px}
+.story h2:first-child{margin-top:0}
+.story a,.step a,.end a,.contents button.active{color:var(--link);text-underline-offset:.27em;text-decoration:underline;text-decoration-thickness:1px}
+.story a,.step a{display:inline-block}
+.story pre,.step pre{font:13px/1.8 var(--mono);letter-spacing:0;margin-block:30px;tab-size:2;white-space:pre}
+code{font-family:var(--mono);font-size:.94em}pre code{font-size:inherit}code b{font-weight:400;color:var(--link)}
+.landbook{display:grid;align-items:start;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);width:min(87%,1220px);gap:7%;margin:0 auto}
+#experiment{position:sticky;top:clamp(95px,19vh,230px);margin:0;background:var(--paper);z-index:1}
+#demo{height:clamp(225px,25vw,365px);border-bottom:1px solid var(--rule)}
+#experiment figcaption{display:flex;gap:14px;align-items:center;padding:13px 0;font:15px var(--book)}
+#counter{font:12px var(--mono);color:var(--link)}
+#freeze{margin-left:auto;color:var(--link);font:13px system-ui;padding:6px}
+#experiment .adjust{font-size:13px;padding:8px 0}
+#experiment input{height:24px}
+.step{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;min-height:57svh;scroll-margin-top:16vh;padding:5vh 0;border-top:1px solid var(--rule)}
+.step h2{margin:0}.step p{margin-bottom:0}
+.contents{width:min(86%,720px);margin:0 auto 42px;border-block:1px solid var(--rule);padding:13px 0;display:flex;flex-wrap:wrap;align-items:center;gap:7px 22px}
+.contents button{font-size:13px;color:var(--muted);padding:4px 0}
+.contents button:hover{color:var(--link)}
+.end{margin-top:64px;border-top:1px solid var(--rule);padding-top:24px;display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.end button{font-size:14px}
+.end a{font:20px/1.5 var(--book);text-decoration:none}
+.shell{margin:0 0 38px;text-align:center}
+.shell img{display:block;margin:auto;width:100%;max-height:435px;object-fit:contain}
+.shell figcaption{font-size:14px}
+.voice{border-block:1px solid var(--rule);margin:30px auto 0;padding:22px 0;font-size:14px}
+.voice .track{display:flex;align-items:center;gap:14px}
+.track svg{flex:1;width:0;color:var(--warm)}.track:first-child svg{color:var(--ink)}.voice button{margin:15px 1em 0 0;color:var(--link);text-decoration:underline;text-underline-offset:.32em}.voice small{color:var(--muted)}
+article>section{animation:open .46s ease-out}
+@keyframes open{from{opacity:0;transform:translateY(6px)}}
+@media(max-width:900px){
+.landbook{display:block;width:min(88%,675px)}
+#experiment{top:55px;padding:0 0 3px;box-shadow:0 13px 20px -12px var(--paper)}
+#demo{height:clamp(112px,23svh,245px)}
+#experiment:has(.adjust:not([hidden])) #demo{height:calc(clamp(112px,23svh,245px) - 42px)}
+.bar{height:55px}
+.step{min-height:51svh;scroll-margin-top:calc(27svh + 155px);padding:38px 0;align-content:start}
+.step:first-child{border:0}
+.step pre{margin:18px 0;font-size:12px}
+#experiment figcaption{padding:5px 0}
+}
+@media(max-width:780px){
+header{min-height:min(64svh,720px)}header h1{top:35%;font-size:18vw}
+body[data-style=B] header h1{top:33%;font-size:16vw}
+body[data-style=C] header h1{font-size:14vw;top:26%}
+body[data-style=C] header:before{font-size:14px}
+body[data-style=C] header{min-height:clamp(430px,64svh,710px)}
+.item strong{font-size:clamp(20px,4.8vw,24px)}
+.story,.step{font-size:16px}
+#notes h2{font-size:17px}
+#notes li:not([hidden])~li:not([hidden]) .item{padding-top:21px}
+.item time{font-size:11px}
+nav a{font-size:16px}
+.lead{padding-bottom:25px}
+.contents{margin-bottom:24px;gap:4px 14px}
+}
+@media(max-width:480px){header h1{font-size:24vw;top:34%}body[data-style=B] header h1{font-size:20vw}.bar a{font-size:23px}.step pre{font-size:11.5px;padding:12px}}
+@media(max-width:360px){.item strong{font-size:18px}}
+@media(max-height:520px) and (min-width:660px){
+.landbook{display:grid;width:92%;gap:4%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#experiment{top:68px}#demo,#experiment:has(.adjust:not([hidden])) #demo{height:40svh}
+.step{min-height:75svh;padding:20px 0}
+}
+@media(max-height:520px) and (max-width:659px){#experiment{position:relative;top:auto}.step{scroll-margin-top:70px}}
+@media(prefers-reduced-motion:no-preference){#home.returned{animation:open .36s ease-out}}
+@media(prefers-reduced-motion:reduce){article>section{animation:none}}
+@media print{body{--ink:black!important;--paper:white!important}body:after,.bar,.contents,.end,.adjust,#freeze{display:none}.landbook{display:block}.step{min-height:0;padding:14px 0}#experiment{position:static}.story pre,.step pre{white-space:pre-wrap}}
 </style></head>
-<body>
+<body data-style="A">
 <div id="home">
 <header>
-<canvas aria-hidden="true" id="land"></canvas><canvas aria-hidden="true" id="air"></canvas>
+<canvas aria-hidden="true" id="land"></canvas><canvas aria-hidden="true" id="air"></canvas><div id="skyTouch" aria-hidden="true"></div>
 <div class="wrap">
 <nav aria-label="按内容浏览"><button aria-pressed="true">首页</button><button aria-pressed="false">文章</button><button aria-pressed="false">作品</button><a href="https://github.com/sounio" target="_blank" rel="noopener">GitHub ↗</a><div class="choice">
 <button id="phase" aria-expanded="false" aria-controls="periods" title="切换时段"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><g id="symbol"></g></svg></button>
 <div id="periods" hidden>
 <button data-id="auto">跟随本地时间</button>
 <button data-id="dawn">清晨</button><button data-id="day">白天</button>
-<button data-id="dusk">黄昏</button><button data-id="night">深夜</button>
+<button data-id="dusk">黄昏</button><button data-id="night">深夜</button><button id="rain" aria-pressed="false">细雨</button>
 </div></div><button id="toggle" aria-label="暂停动画"></button></nav>
 <h1>Sounio</h1></div></header>
 <main class="wrap" id="notes"><h2 aria-live="polite">最近更新</h2>
-<ul role="list" aria-label="内容目录">
-<li><a class="item" id="post" href="#canvas-sea">
- <strong>用 Canvas 画一片会动的海</strong>
- <span class="details">文章<time datetime="2026-12-17">2026.12.17</time></span>
- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h21m-7-7 7 7-7 7"/></svg>
-</a></li>
-<li><a class="item project" target="_blank" rel="noopener" href="/tidelines/">
- <strong>汐间 · 海岸自然小刊</strong>
- <span class="details">作品<time datetime="2026-12-17">2026.12.17</time></span>
- <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M9 4h11v11"/></svg>
-</a></li>
-</ul></main>
+<ul role="list" aria-label="内容目录"><li data-kind="作品"><a class="item project"  href="#galatea"><strong>Galatea · 语音助手</strong><span class="details">作品<time datetime="2026-12-22">2026.12.22</time></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h21m-7-7 7 7-7 7"/></svg></a></li><li data-kind="文章"><a class="item"  href="#iris"><strong>从一朵鸢尾花开始</strong><span class="details">文章<time datetime="2026-12-22">2026.12.22</time></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h21m-7-7 7 7-7 7"/></svg></a></li><li data-kind="文章"><a class="item" id="post" href="#canvas-sea"><strong>用 Canvas 画一片会动的海</strong><span class="details">文章<time datetime="2026-12-17">2026.12.17</time></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h21m-7-7 7 7-7 7"/></svg></a></li><li data-kind="作品"><a class="item project"  href="#tidelines-notes"><strong>汐间 · 海岸自然小刊</strong><span class="details">作品<time datetime="2026-12-17">2026.12.17</time></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12h21m-7-7 7 7-7 7"/></svg></a></li></ul></main>
 <footer class="wrap"><span>© Sounio</span><a href="/old/" target="_blank" rel="noopener">旧博客 ↗</a></footer></div>
-<article hidden id="reader">
-<div class="bar"><button id="back">←　返回</button><span>Sounio</span></div>
-<div class="copy">
-<time datetime="2026-12-17">2026.12.17</time>
-<h1 tabindex="-1">用 Canvas 画一片会动的海</h1>
-<p>打开《汐间》，先看螺壳贴着水面的地方。那里有一道很细的白边。浪往上爬时，白边会断成几截，露出底下的阴影。</p>
-<h2>让一个浪尖消失</h2>
-<p>在画布上画一条正弦曲线，让它缓缓向左走。盯住其中一个浪尖，它会从屏幕这头一直跑到另一头，形状一点没变。</p>
-<p>试着把下面的滑杆往右拖。第二组波频率更高，速度也不同。两个浪尖碰上时，水面隆起。过一会儿，其中一个落进另一个的波谷，隆起就消失了。</p>
-<figure>
-<canvas id="demo" role="img" aria-label="长波与短波叠加的实时示意图"></canvas>
-<div class="adjust"><button id="freeze">暂停</button><label for="amount">短波振幅</label><input id="amount" type="range" value="36" min="0" max="100"><output for="amount">36%</output></div>
-</figure>
-<p>把长波的振幅定为 1，滑杆控制短波相对它的大小。下面几行就是上图计算波高的简化公式。<code>x</code> 表示水平位置，<code>t</code> 表示经过的秒数。</p>
-<pre><code>function height(x, t, amount) {
-  const long = Math.sin(x - t)
-  const short = Math.sin(2.7 * x + 1.4 * t)
-  return long + amount / 100 * short
-}</code></pre>
-<h2>从一条线到一片海</h2>
-<p>《汐间》里有五组波。每组波的相位还跟离岸距离有关，所以沿着画面往远处看，下一道浪的形状也会变。越靠近地平线，浪与浪的间距压得越窄，远处就只剩几道细纹。</p>
-<p>再看螺壳下沿。白边和阴影从同一条水线算出来，彼此错开几像素。浪退下去时，影子跟着水线走，螺壳就稳稳留在了沙滩上。</p>
-<a class="project" target="_blank" rel="noopener" href="/tidelines/">打开《汐间》 ↗</a>
-</div></article>
-<script>
+<article hidden id="reader"><div class="bar"><button data-home id="back">←　返回</button><a href="#" data-home>Sounio</a></div>
+<section data-page="galatea" hidden><div class="lead"><p><time datetime="2026-12-22">2026.12.22</time>语音交互</p><h1 tabindex="-1">Galatea · 语音助手</h1><div class="intro">一个能被打断的语音助手。对话里最难把握的片刻，恰好是两个人同时开口的时候。</div></div><div class="contents"><button data-go="0">话还没说完</button><button data-go="1">什么时候该停下来</button><button data-go="2">一句话的路径</button></div><div class="story"><h2>话还没说完</h2>
+<p>比如助手正在念一段很长的回答，你想补一句「只讲第二点」。等它念完整段，可能早就忘了刚才想问什么。</p>
+<p>下面是一段无声的时序示意。点一下「插话」，观察上下两行的声音如何交接。它不会打开麦克风。</p>
+<div class="voice"><div class="track">说话者<svg aria-hidden="true" viewBox="0 0 600 40"><path stroke="currentColor" stroke-width="2.5"/></svg></div><div class="track">助手<svg aria-hidden="true" viewBox="0 0 600 40"><path stroke="currentColor" stroke-width="2.5"/></svg></div><button>插话</button><small aria-live="polite"></small></div>
+
+<h2>什么时候该停下来</h2>
+<p>Galatea 通过 Silero VAD 检测语音活动。发现新的说话声时，播放可以被打断。判断得太慢，人就得等。太敏感，一点背景声也可能把一句话切断。</p>
+<p>把一段连续的声音切成一句句独立的话，是整个系统中格外值得单独观察的部分。</p>
+<h2>一句话的路径</h2>
+<p>麦克风采集声音，语音识别把它变成文本。接下来由对话模型生成回复，再交给 Kokoro 合成音频。播放期间，系统仍要留意新的人声。</p>
+<p>项目支持本地识别和云端识别，具体取决于启动配置。这里展示的是交互原理，实际运行方式和依赖见项目说明。</p>
+<p><a href="https://github.com/sounio/Galatea">查看 Galatea 源码 ↗</a></p>
+</div><div class="end"><button data-home>←　返回目录</button><a href="#iris">从一朵鸢尾花开始　→</a></div></section>
+<section data-page="iris" hidden><div class="lead"><p><time datetime="2026-12-22">2026.12.22</time>机器学习</p><h1 tabindex="-1">从一朵鸢尾花开始</h1><div class="intro">在 LLM-SFT 的第一组练习里，输入只有四个数字。它们分别是花萼和花瓣的长与宽，问题是这朵花属于哪个品种。</div></div><div class="contents"><button data-go="0">两道相似的题</button><button data-go="1">先留出一份答案</button><button data-go="2">下一步看错题</button></div><div class="story"><h2>两道相似的题</h2>
+<p>鸢尾花和加州房价看起来相隔很远，却正好能练习两种不同的预测。前者在几个品种之间做选择，后者要给出一个连续的数值。</p>
+<p>把品种写成 0、1、2，并不会让品种之间产生距离。把品种 0 认成品种 2，也没有理由比认成品种 1 严重一倍。</p>
+<h2>先留出一份答案</h2>
+<p>如果先让模型见过每一朵花，再把这些花交给它辨认，分数就很难回答一个真正有用的问题。明天拿来一朵没见过的花，结果会怎样？</p>
+<p>下面是一段可以单独运行的最小示例。先留出五分之一的数据。标准化用到的均值和方差，只从剩下的训练样本计算。</p>
+<pre><code class="language-python"><b>from</b> sklearn.datasets <b>import</b> load_iris
+<b>from</b> sklearn.model_selection <b>import</b> train_test_split
+<b>from</b> sklearn.pipeline <b>import</b> make_pipeline
+<b>from</b> sklearn.preprocessing <b>import</b> StandardScaler
+<b>from</b> sklearn.linear_model <b>import</b> LogisticRegression
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
+model = make_pipeline(StandardScaler(), LogisticRegression())
+model.fit(X_train, y_train)
+<b>print</b>(model.score(X_test, y_test))
+</code></pre>
+<h2>下一步看错题</h2>
+<p>测试集里只有三十朵花。一朵花的判断发生变化，准确率就会变化约 3.3 个百分点。这样的分数值得和具体错题一起看。</p>
+<p>可以把预测错误的花瓣长度和宽度标出来，看看它们是否集中在两个品种交界的地方。换成房价回归时，错了多少就变得重要了。两次预测都偏高，偏一万和偏十万的代价显然不同。</p>
+<p><a href="https://github.com/sounio/LLM-SFT">打开 LLM-SFT 练习仓库 ↗</a></p>
+</div><div class="end"><button data-home>←　返回目录</button><a href="#galatea">Galatea · 语音助手　→</a></div></section>
+<section data-page="canvas-sea" hidden><div class="lead"><p><time datetime="2026-12-17">2026.12.17</time>潮汐与代码</p><h1 tabindex="-1">用 Canvas 画一片会动的海</h1><div class="intro">怎样让一道浪在抵达岸边之前就消失？从一条水平线开始，试着把它变成首页的海。</div></div><div class="contents"><button data-go="0">先定下水位</button><button data-go="1">让线动起来</button><button data-go="2">让浪尖消失</button><button data-go="3">从一条线到一片海</button><button data-go="4">拉开远近</button><button data-go="5">把光拆开</button><button data-go="6">回到岸边</button></div><div class="landbook"><figure id="experiment"><canvas id="demo" role="img" aria-label="由水平线逐步生成海面"></canvas><figcaption><span id="counter"></span><span id="caption"></span><button id="freeze">暂停</button></figcaption><div class="adjust"><label for="amount">短波振幅</label><input id="amount" type="range" min="0" max="100" value="36"><output for="amount">36%</output></div></figure><div><div class="step"><h2>先定下水位</h2>
+<p>把画布的正中间当作静水面。往后不管浪有多高，测量波峰和波谷时都从这条线出发。</p>
+<p>图中横向是位置，纵向是起伏。向下读，看看这条线会经历什么。</p>
+</div><div class="step"><h2>让线动起来</h2>
+<p>把一条正弦曲线沿着水面向右推。找一个浪尖，跟着它走一段。它一直长得一模一样，像一截被平移的绳子。</p>
+<p>让横坐标记作 <code>x</code>，时间记作 <code>t</code>，这条曲线就可以写成 <code>sin(x − t)</code>。</p>
+</div><div class="step"><h2>让浪尖消失</h2>
+<p>再加一列迎面而来的短波。把振幅拖到零，再慢慢调大。两个波峰碰上时，水面隆起。一个波峰落进另一个波谷时，眼前的浪尖就消失了。</p>
+<pre><code class="language-js"><b>function</b> height(x, t, amount) {
+  <b>const</b> long = <b>Math</b>.<b>sin</b>(x - t)
+  <b>const</b> short = <b>Math</b>.<b>sin</b>(2.7 * x + 1.4 * t)
+  <b>return</b> long + amount / 100 * short
+}
+</code></pre>
+</div><div class="step"><h2>从一条线到一片海</h2>
+<p>把线向远处铺开。每往后退一排，让起伏错开一点时间。如果所有浪尖都对齐，画面就像一张折起来的纸。</p>
+<p>《汐间》里的海面用了五组波。这里保留两组，方便看清每一步。</p>
+</div><div class="step"><h2>拉开远近</h2>
+<p>在岸边看海，脚下两道浪之间有很宽的水面。远处同样的距离，挤在地平线下方一点点的位置。</p>
+<p>把第几排换算成从 0 到 1 的距离 <code>q</code>，再用 <code>q²</code> 安排每一排的纵坐标。靠近零的部分就密了起来。</p>
+</div><div class="step"><h2>把光拆开</h2>
+<p>先画出一轮落日。海里的亮光只在一些波面上出现，旁边留出暗部。一条连续的光路被拆成了长短不一的碎片。</p>
+<p>把画面暂停，找找最亮的几笔。它们大致落在太阳下方，却很少排成笔直的一列。</p>
+</div><div class="step"><h2>回到岸边</h2>
+<p>现在把岸线、山影和空气的颜色还给它。这里用的就是首页那片海，打开网页的时间决定你看到太阳还是月亮。</p>
+<p>在《汐间》里，还有一处很小的变化。留意螺壳贴着水面的地方，浪爬上来时，壳下的阴影也跟着缩短了。</p>
+</div></div></div><div class="end"><button data-home>←　返回目录</button><a href="#tidelines-notes">汐间 · 海岸自然小刊　→</a></div></section>
+<section data-page="tidelines-notes" hidden><div class="lead"><p><time datetime="2026-12-17">2026.12.17</time>交互网页</p><h1 tabindex="-1">汐间 · 海岸自然小刊</h1><div class="intro">退潮之后，留在沙滩上的是一枚鹦鹉螺。沿着剖面向里看，可以看到它曾经住过的一个个小房间。</div></div><div class="contents"><button data-go="0">螺壳与潮水</button><button data-go="1">从观察到实现</button></div><div class="story"><figure class="shell"><img src="shell.webp" alt="鹦鹉螺剖面的细密线刻"><figcaption><a href="tidelines/" target="_blank" rel="noopener">进入《汐间》 ↗</a></figcaption></figure>
+
+<h2>螺壳与潮水</h2>
+<p>画面里有一个稳定的参照物。螺壳停在原处，海水退去，露出壳底的白边。等下一道细浪上来，它又渐渐隐去。</p>
+<h2>从观察到实现</h2>
+<p>螺壳的纹理来自静态插画，海面和飞鸟由 Canvas 分别绘制。读到一半想让水面停下来，可以在小刊里暂停动态。</p>
+<p><a href="#canvas-sea">阅读海面的制作笔记</a></p>
+</div><div class="end"><button data-home>←　返回目录</button><a href="#canvas-sea">用 Canvas 画一片会动的海　→</a></div></section>
+</article><script>
 const $=s=>document.querySelector(s),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const {sin,cos,PI,abs,exp,sqrt,min,max,pow,floor}=Math;
 const land=$('#land'),air=$('#air'),g=land.getContext('2d'),a=air.getContext('2d');
@@ -197,6 +344,134 @@ function makePaper(){
  }
  tile.toBlob(blob=>{if(blob)document.body.style.setProperty('--fibres','url('+URL.createObjectURL(blob)+')')})
 }
+// A fixed cut of the coast with ridges, scored slopes and small wind-shaped trees.
+function coast(ctx,inkSet){
+ const [paper,ink,,haze,,far,mid,near]=inkSet,night=inkSet===pal[3];
+ const month=new Date().getMonth(),season=floor(((month+1)%12)/3);
+ const sparse=style==='B', level=sparse?.55:style==='C'?1.12:1;
+ const tint=[[153,149,151],[153,164,98],[200,146,49],[177,71,28]][season];
+ const falloff=w<620?.82:1;
+ seed=7923;
+ function tree(X,Y,H,s){
+  ctx.save();ctx.translate(X,Y);ctx.scale(s*H,H);
+  ctx.fillStyle=rgb(mix(near,night?paper:[50,27,19],.66));ctx.strokeStyle=ctx.fillStyle;
+  ctx.beginPath();ctx.moveTo(-.046,0);ctx.bezierCurveTo(-.05,-.45,.24,-.61,.15,-.93);ctx.bezierCurveTo(.29,-.59,.04,-.41,.041,0);ctx.fill();
+  for(let j=0;j<8;j++){
+   const cy=-.94+j*.078,dir=j%2?-1:1,dx=(j*.046+.09)*dir*(.6+rnd()),cx=.17+dx;
+   ctx.lineWidth=.017;ctx.beginPath();ctx.moveTo(.14,cy+.15);ctx.lineTo(cx,cy);ctx.stroke();
+   for(let k=0;k<21;k++){
+    const u=rnd()-.5;
+    ctx.beginPath();ctx.ellipse(cx+u*.37,cy+abs(u)*.12-rnd()*.055,.034+.06*rnd(),.018+.036*rnd(),-.14*dir,0,PI*2);ctx.fill()
+   }
+  }
+  ctx.restore()
+ }
+ function ridge(side,extent,shape,tone,depth){
+  const dir=side?-1:1,xx=u=>side?w-w*u*extent:w*u*extent;
+  const H=min(h,w*.91)*level*falloff;
+  const body=new Path2D(),points=[];
+  const maxJ=Math.ceil(w*extent*d);
+  body.moveTo(xx(0),y+.25);
+  for(let j=0;j<=maxJ;j++){
+   const u=j/maxJ,k=u*(shape.length-1),i=min(floor(k),shape.length-2),v=k-i;
+   let height=shape[i]+(shape[i+1]-shape[i])*(v*.66+smooth(v)*.34);
+   const phase=depth*3.27+side;
+   for(let n=0;n<6;n++)height+=sin(k*4.52*pow(2.21,n)+phase*3.8*n)*(.004+depth*.002)*pow(.59,n)*(1-u);
+   const px=xx(u),py=y-max(0,height+(rnd()-.5)*.006*(1-u))*H;
+   body.lineTo(px,py);points.push(py);
+   const index=Math.round(px*d);contour[index]=min(contour[index],py);
+  }
+  body.lineTo(xx(1),y+.25);body.closePath();
+  const c=mix(tone,tint,night?.036:[.125,.12,.05,.1][season]);
+  const g=ctx.createLinearGradient(0,y-H*.19,0,y);
+  g.addColorStop(0,rgb(c));g.addColorStop(1,rgb(mix(c,night?paper:haze,[.43,.19,.08][depth])));
+  ctx.save();ctx.translate(dir*(depth+1)*.69,-1.35);ctx.fillStyle=rgb(mix(c,haze,.4),.69);ctx.fill(body);ctx.restore();
+  ctx.save();ctx.fillStyle=g;ctx.fill(body);ctx.clip(body);
+  const shadow=night?paper:[67,30,22];
+  // The veins on each escarpment are laid out in clusters, not uniform strokes.
+  for(let group=0;group<shape.length;group++){
+   const u=group/(shape.length-1),px=xx(u),py=points[Math.round(maxJ*u)]-H*.04;
+   const len=(y-py)*(.4+rnd()*.85)*dir;
+   const amount=floor(abs(len)*.8);
+   ctx.strokeStyle=rgb(group%3?shadow:(night?mid:paper),.065+depth*.056);
+   for(let i=0;i<amount;i++){
+    const f=i/amount,ax=px+(f-.49)*len*.65;
+    const end=ax+len*(.4+.58*f+.02*sin(i*.48));
+    ctx.beginPath();ctx.moveTo(ax,py);
+    ctx.bezierCurveTo(ax+len*.05,py+(y-py)*.44,ax+len*.56,py+(y-py)*.53,end,y+7);
+    ctx.lineWidth=.45+rnd()*.74;ctx.stroke()
+   }
+  }
+  for(let i=0;i<15;i++){
+   ctx.strokeStyle=rgb(night?mid:paper,.054);
+   ctx.lineWidth=.6;ctx.save();ctx.translate(dir*i*2,2+i*3.5);ctx.stroke(body);ctx.restore()
+  }
+  ctx.restore();
+  if(depth===2&&!sparse){
+   seed=side?776:55;
+   for(let k=0;k<88;k++){
+    const u=rnd()*.78;
+    tree(xx(u),points[Math.round(maxJ*u)]+2,H*(.003+.024*rnd()**3)*(1-u),dir)
+   }
+   if(side&&style==='A'){
+    for(const [u,sz] of [[.07,.087],[.16,.14],[.28,.066],[.47,.044]]){
+     tree(xx(u),points[Math.round(maxJ*u)]+3,H*sz,dir)
+    }
+   }
+  }
+ }
+ ridge(0,.68,[.088,.074,.101,.059,.063,.042,.049,.04,.064,.085,.055,.044,.026,.019,0],mix(far,paper,.22),0);
+ ridge(1,.6,[.16,.147,.12,.15,.112,.089,.078,.102,.085,.041,.044,.028,.03,.02,0],far,0);
+ ridge(0,.435,[.14,.113,.096,.108,.065,.054,.045,.024,.014,.021,0],mid,1);
+ ridge(1,.338,[.267,.216,.206,.138,.142,.099,.093,.055,.037,.017,.019,0],mid,1);
+ if(!sparse){
+  ridge(0,.238,[.082,.073,.041,.038,.017,.019,.009,0],near,2);
+  ridge(1,.159,[.217,.186,.17,.108,.096,.058,.024,.019,0],near,2)
+ }
+}
+function atmosphere(c,time,W,H,waterY,night){
+ c.save();
+ const wind=sin(time*.31)*.14+.83;
+ const span=(time/122+.415)%1;
+ const size=min(33,W*.038,H*.059);
+ const bx=(span*1.36-.18)*W,by=waterY+H*.033+sin(time*.92)*.82;
+ if(style!=='B'&&bx>0&&bx<W){
+  c.save();c.translate(bx,by);c.scale(size,size);
+  c.globalAlpha=.83*(1-night*.75);c.fillStyle=rgb(colors[1]);
+  c.rotate(.028*sin(time*.95));
+  c.beginPath();c.moveTo(-.57,-.07);c.quadraticCurveTo(0,.014,.65,-.1);c.lineTo(.42,.068);c.lineTo(-.39,.072);c.fill();
+  c.fillRect(-.09,-1.11,.022,1.11);
+  c.fillStyle=rgb(colors[6]);c.beginPath();c.moveTo(-.03,-1.09);c.quadraticCurveTo(.43*wind,-.63,.435,-.19);c.lineTo(-.03,-.144);c.fill();
+  c.fillStyle=rgb(colors[7]);c.beginPath();c.moveTo(-.133,-.83);c.lineTo(-.45,-.14);c.lineTo(-.133,-.145);c.fill();
+  c.fillStyle=rgb(colors[1]);
+  for(let j=0;j<9;j++){c.globalAlpha=.24*(1-j/9);c.fillRect(-.42+sin(time+j)*.083,.14+j*.053,.8-j*.064,.024)}
+  c.restore()
+ }
+ const f=(time+7)%37;
+ if(night>.2&&f<1.65){
+  const sx=W*(.42+f*.18),sy=H*(.13+f*.13);
+  const g=c.createLinearGradient(sx-W*.094,sy-H*.068,sx,sy);g.addColorStop(0,'#fff0cc00');g.addColorStop(1,'#fff2d6');
+  c.strokeStyle=g;c.globalAlpha=night*sin(PI*f/1.65);c.beginPath();c.moveTo(sx-W*.094,sy-H*.068);c.lineTo(sx,sy);c.stroke()
+ }
+ if(raining){
+  c.strokeStyle=rgb(colors[1]);c.globalAlpha=.18;c.lineWidth=.72;
+  c.beginPath();
+  for(let j=0;j<W*.24;j++){
+   const u=(time*(.62+(j%7)*.065)+j*.731)%1;
+   const sx=(W*(j*.618034%1)+W-62*u*wind)%W,sy=u*waterY;
+   c.moveTo(sx,sy);c.lineTo(sx-1,sy+6+(j%7));
+   if(u>.76){const yy=waterY+((j*.43)%1)*H*.17;c.moveTo(sx+15*(u-.76),yy);c.ellipse(sx,yy,15*(u-.76),4*(u-.76),0,0,PI*2)}
+  }c.stroke()
+ }
+ c.restore()
+}
+
+const style=document.body.dataset.style;
+let raining=false,eddy=null;
+$('#skyTouch').onclick=e=>{
+ if(!playing||reduce.matches)return;
+ const b=air.getBoundingClientRect();eddy={x:e.clientX-b.left,y:max(y+8,e.clientY-b.top),start:t}
+};
 function scene(id){
  if(cache[id])return cache[id];
  const pic=document.createElement('canvas');pic.width=land.width;pic.height=land.height;
@@ -217,52 +492,7 @@ function scene(id){
    ctx.beginPath();ctx.ellipse(cx+u*len,cy+(rnd()-.5)*(1-abs(u))*r*.14-u*r*.046,rnd()*len*.33,.25+rnd()*1.12,0,0,PI*2);ctx.fill();
   }
  }
- // Fixed coastline shared by all four print layers.
- seed=63237;
- function ridge(side,end,H,phase,ink,depth){
-  const len=end*w,base=y+(depth===2?1.2:0),path=new Path2D();
-  path.moveTo(side?w:0,base);
-  for(let j=0;j<=len*d;j++){
-   const u=j/(len*d),px=side?w-j/d:j/d;
-   let v=.78+.16*sin(11*u+phase)+.09*sin(26*u+phase)+.049*cos(63*u+phase);
-   for(let k=0;k<6;k++)v+=.027*pow(.63,k)*sin((94*pow(2.17,k))*u+phase*k+3.2);
-   const ht=max(0,(v+.016*rnd())*H*h*pow(1-u,.84));
-   path.lineTo(px,base-ht);
-   const at=Math.round(px*d);contour[at]=min(contour[at],base-ht);
-  }
-  path.lineTo(side?w-len:len,base);path.closePath();
-  const wash=ctx.createLinearGradient(0,y-H*h,0,y);
-  wash.addColorStop(0,rgb(ink));wash.addColorStop(1,rgb(mix(ink,night?paper:haze,id===0?.46:night?.21:.11)));
-  // Two offset impressions around a shared cut, then a translucent shadow plate.
-  const sideSign=side?-1:1,spread=(.95+.65*depth)*min(1,w/750+.3);
-  ctx.save();ctx.translate(spread*sideSign,-.8*spread);
-  ctx.fillStyle=rgb(mix(ink,haze,.46),.68);ctx.fill(path);ctx.restore();
-  ctx.save();ctx.fillStyle=wash;ctx.fill(path);ctx.clip(path);
-  ctx.save();ctx.translate(-sideSign*spread*3,spread*2.1);
-  ctx.fillStyle=rgb(mix(ink,night?paper:[86,31,18],.44),.38);ctx.fill(path);ctx.restore();
-  // Fine, uneven lines follow the slope of the mountain in the foreground.
-  ctx.save();
-  ctx.strokeStyle=rgb(night?far:paper,.115+.038*depth);
-  ctx.lineWidth=.57;
-  for(let k=0;k<len;k+=3.15){
-   const off=1.9*sin(k*.15+phase)+3*sin(k*.063);
-   const ox=side?w-k:k,dx=(.4+.22*sin(.031*k+phase))*H*h*sideSign;
-   ctx.beginPath();ctx.moveTo(ox,base-H*h);
-   ctx.bezierCurveTo(ox+dx*.25,base-H*h*.42,ox+dx*.6+off,base-H*h*.2,ox+dx+off,base);
-   ctx.stroke();
-  }
-  ctx.restore();
-  ctx.strokeStyle=rgb(night?paper:near,.052);
-  for(let k=0;k<len*.82;k++){
-   const u=rnd(),s=side?-1:1,ox=side?w-u*len:u*len,oy=y-H*h*rnd(),dx=s*(.1+rnd())*r;
-   ctx.lineWidth=rnd()*1.4;
-   ctx.beginPath();ctx.moveTo(ox,oy);ctx.quadraticCurveTo(ox+dx*.27,oy+H*h*.37,ox+dx,y);ctx.stroke();
-  }
-  ctx.restore();
- }
- ridge(0,.54,.089,2,mix(far,paper,.14),0);ridge(1,.52,.16,1,far,0);
- ridge(1,.337,.216,4,mid,1);ridge(0,.405,.121,4,mid,1);
- ridge(1,.19,.258,2,near,2);ridge(0,.23,.107,1,near,2);
+ coast(ctx,pal[id]);
  const img=ctx.getImageData(0,0,pic.width,pic.height),data=img.data;
  seed=27353;
  for(let j=0;j<data.length;j+=4){
@@ -305,7 +535,7 @@ function size(){
  if(!land.clientWidth)return;
  w=land.clientWidth;h=land.clientHeight;d=min(2,max(1.3,devicePixelRatio),2880/w);
  for(const c of [land,air]){c.width=Math.round(w*d);c.height=Math.round(h*d);c.getContext('2d').scale(d,d)}
- cache=[];contour=new Float32Array(land.width+1).fill(h);y=Math.round(h*.717*d)/d;x=w*(w<781?.755:.733);r=min(h*(w<781?.132:.171),w*.11);
+ cache=[];contour=new Float32Array(land.width+1).fill(h);y=Math.round(h*.717*d)/d;x=w*(style==="B"?.66:w<781?.724:.712);r=min(h*(w<781?.125:.156),w*.104)*(style==="B"?.66:1);
  seed=3481;
  discGrain=document.createElement('canvas');discGrain.width=discGrain.height=Math.ceil(2*r*d);
  const grain=discGrain.getContext('2d'),texture=grain.createImageData(discGrain.width,discGrain.height);
@@ -319,17 +549,17 @@ function size(){
  stars=Array.from({length:floor(w*.085)},()=>[rnd()*w,rnd()*y*.84,.28+rnd()**3*1.05,rnd()*PI*2]);
  // Sample the water in rows. Distant crests are closer and finer.
  const depth=h-y;
- const count=Math.round(min(112,depth*.58));
+ const count=Math.round(min(74,depth*.48));
  swells=Array.from({length:count},(_,j)=>{
   const z=(j+.5)/count,q=z**1.56,spacing=(depth/count)*1.56*z**.56;
-  const step=6+q*22,segments=[];
+  const step=8+q*25,segments=[];
   for(let px=-step;px<w+step;px+=step*(.35+rnd()*1.45)){
    const len=step*(.32+1.6*rnd()**2);
    segments.push([px,len,.3+rnd()*.7,rnd()*.98]);
   }
   const spans=[];
   for(let left=-18;left<w+18;){
-   const length=(26+q*65)*(1.05+rnd()*1.75);
+   const length=(54+q*86)*(1.05+rnd()*1.75);
    spans.push([left,length,rnd(),rnd()*PI*2]);left+=length;
   }
   return {q,spacing,phase:rnd()*PI*2,strength:rnd(),segments,spans}
@@ -339,16 +569,17 @@ function size(){
 // The reflected coastline breaks along crests. All strokes in a row
 // share its slow swell, with shorter ripples travelling across it.
 function water(dawn,day,dusk,night){
+ const breeze=1+.18*sin(t*.31);
  const depth=h-y,altitude=(y-orbY)/r;
  const width=orbR*(.86-.18*(altitude-1)),ink=rgb(colors[8]);
  const glimmer=rgb(mix(colors[4],[255,237,190],.62));
  const fade=1-.25*dawn-.15*day+.15*dusk;
  a.save();a.beginPath();a.rect(0,y+.6,w,depth);a.clip();
  for(const {q,spacing,phase,strength,segments,spans} of swells){
-  const z=q*depth,angle=t*.64-31*sqrt(q)+.49*sin(q*41+t*.38);
+  const z=q*depth,angle=t*.64+.26*sin(t*.31)-31*sqrt(q)+.49*sin(q*41+t*.38);
   const heave=sin(angle)+.47*sin(angle*1.63-phase+t*.08);
   const crest=y+z+heave*spacing*.57;
-  const drift=(.23+q)*(sin(phase+t*.49)*13+heave*8);
+  const drift=breeze*(.23+q)*(sin(phase+t*.49)*13+heave*8);
   const stretch=.89+.16*heave+.09*sin(t*.25+phase);
   const src=(y-2-z*stretch)*d;
   const taper=(1-q)**2;
@@ -407,6 +638,14 @@ function draw(){
   }
  }
  water(dawn,day,dusk,night);
+ atmosphere(a,t,w,h,y,night);
+ if(eddy&&t-eddy.start<2){
+  a.strokeStyle=rgb(colors[8]);a.lineWidth=1;
+  for(let k=0;k<3;k++){
+   const f=(t-eddy.start-k*.14)/2;if(f<=0)continue;
+   a.globalAlpha=(1-f)*.56;a.beginPath();a.ellipse(eddy.x,eddy.y,60*f,11*f,0,0,PI*2);a.stroke()
+  }
+ }
  a.fillStyle='#4b2c21';
  for(let i=0;i<4;i++){
   const u=(t/69+.17)%1,ox=w*(w<481?.255+.72*u:w<781?.535+.43*u:.464+.5*u)-r*[0,.37,.91,1.24][i];
@@ -445,11 +684,10 @@ const tabs=[...document.querySelectorAll('nav>button[aria-pressed]')];
 tabs.forEach((el,n)=>el.onclick=()=>{
  tabs.forEach(b=>b.setAttribute('aria-pressed',el===b));
  $('main h2').textContent=n?el.textContent:'最近更新';
- $('#post').parentElement.hidden=n===2;
- $('.item.project').parentElement.hidden=n===1;
+ list.forEach(li=>li.hidden=!!n&&li.dataset.kind!==el.textContent);
  if(n&&$('main').getBoundingClientRect().bottom>innerHeight)$('main').scrollIntoView({behavior:reduce.matches?'instant':'smooth'});
 });
-const toggle=$('#toggle'),phase=$('#phase'),periods=$('#periods'),options=[...periods.children];
+const toggle=$('#toggle'),phase=$('#phase'),periods=$('#periods'),options=[...periods.querySelectorAll('[data-id]')];
 const symbols=[
  '<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  '<path d="M2 17h20M5 20h14M6 17a6 6 0 1 1 12 0M12 8V2m-3 3 3-3 3 3M3 10l2 2m16-2-2 2"/>',
@@ -457,6 +695,7 @@ const symbols=[
  '<path d="M2 17h20M5 20h14M6 17a6 6 0 1 1 12 0M12 2v6M9 5l3 3 3-3M3 10l2 2m16-2-2 2"/>',
  '<path d="M20.8 15A9 9 0 0 1 9 3.2 9 9 0 1 0 20.8 15Z"/>'
 ];
+$('#rain').onclick=()=>{raining=!raining;$('#rain').setAttribute('aria-pressed',raining);show(false);phase.focus({preventScroll:true});draw()};
 function updateChoice(){
  options.forEach((b,i)=>{
   const active=b.dataset.id===mode;b.setAttribute('aria-pressed',active);
@@ -474,7 +713,7 @@ function choose(id){
 }
 function show(open){
  periods.hidden=!open;phase.setAttribute('aria-expanded',open);
- if(open)$('#periods [aria-pressed=true]').focus({preventScroll:true});
+ if(open)$('#periods [data-id][aria-pressed=true]').focus({preventScroll:true});
 }
 phase.onclick=()=>show(periods.hidden);
 options.forEach(b=>b.onclick=()=>{show(false);phase.focus({preventScroll:true});choose(b.dataset.id)});
@@ -484,53 +723,121 @@ document.addEventListener('keydown',e=>{
  if(!periods.hidden){
   if(e.key==='Escape'){show(false);phase.focus()}
   if(['ArrowUp','ArrowDown'].includes(e.key)){
-   e.preventDefault();options[(options.indexOf(document.activeElement)+(e.key==='ArrowDown'?1:4))%5].focus()
+   e.preventDefault();periods.children[([...periods.children].indexOf(document.activeElement)+(e.key==='ArrowDown'?1:5))%6].focus()
   }
  }else if(e.key==='Escape'&&reading)$('#back').click();
 });
 const demo=$('#demo'),amount=$('#amount'),freeze=$('#freeze');
-function chart(){
- if(!reading)return;
- const width=demo.clientWidth,height=demo.clientHeight,ratio=min(2,devicePixelRatio);
- if(demo.width!==Math.round(width*ratio)||demo.height!==Math.round(height*ratio)){
-  demo.width=Math.round(width*ratio);demo.height=Math.round(height*ratio)
- }
- const ctx=demo.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
- const ink=getComputedStyle(document.body).getPropertyValue('--warm');
- ctx.strokeStyle=ink;ctx.globalAlpha=.35;ctx.beginPath();ctx.moveTo(0,height/2);ctx.lineTo(width,height/2);ctx.stroke();
- ctx.globalAlpha=1;ctx.beginPath();
- for(let i=0;i<=width;i++){
-  const x=i/width*PI*4,dy=sin(x-graphTime)+amount.value/100*sin(2.7*x+1.4*graphTime);
-  ctx.lineTo(i,height*(.5-dy*.206))
- }
- ctx.lineWidth=2;ctx.stroke();ctx.lineTo(width,height);ctx.lineTo(0,height);ctx.closePath();
- ctx.globalAlpha=.11;ctx.fillStyle=ink;ctx.fill()
+const list=[...document.querySelectorAll('#notes li')];
+const pages=[...document.querySelectorAll('#reader>section')];
+const steps=[...document.querySelectorAll('.step')];
+let current='',step=0,lastChart=0,scrollTopSaved=0,backLink=null;
+const voice=$('.voice');
+function speak(cut){
+ if(!voice)return;
+ voice.querySelectorAll('svg').forEach((el,i)=>{
+  let path='';
+  for(let j=0;j<150;j++){
+   const base=i?(j>37&&j<(cut?92:146)):(j<33||(cut&&j>89&&j<141));
+   const v=base?.75+17*abs(sin(j*.163)*cos(j*.76)):.65;
+   path+='M'+(j*4+2)+' '+(20-v)+'v'+(2*v);
+  }
+  el.firstChild.setAttribute('d',path);
+  if(!reduce.matches)el.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:1600,easing:'linear'})
+ });
+ voice.querySelector('small').textContent=cut?'接到插话，停止播放':'助手说完了整句话';
+ voice.querySelector('button').textContent=cut?'重播原对话':'插话';
+ voice.querySelector('button').onclick=()=>speak(!cut)
 }
-amount.oninput=()=>{$('output').textContent=amount.value+'%';chart()};
+function chart(){
+ if(current!=='canvas-sea')return;
+ const W=demo.clientWidth,H=demo.clientHeight,D=min(devicePixelRatio,2);
+ if(!W||!H)return;
+ if(demo.width!==Math.round(W*D)||demo.height!==Math.round(H*D)){
+  demo.width=Math.round(W*D);demo.height=Math.round(H*D)
+ }
+ const c=demo.getContext('2d');
+ c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
+ if(step===6){
+  const rw=min(land.width,land.height*W/H),rh=rw*H/W;
+  if(graphOn){t+=lastChart;lastChart=0;draw()}
+  for(const layer of [land,air])c.drawImage(layer,(land.width-rw)*.71,(land.height-rh)*.84,rw,rh,0,0,W,H);
+  return
+ }
+ c.lineWidth=1.3;c.strokeStyle=rgb(colors[8]);c.fillStyle=rgb(colors[4]);
+ const rows=step<3?1:step===3?9:24;
+ if(step===5){c.beginPath();c.arc(W*.68,H*.235,H*.114,0,PI*2);c.fill()}
+ for(let j=0;j<rows;j++){
+  const z=j/max(1,rows-1),pers=step>=4;
+  const base=rows===1?H*.5:pers?H*(.4+.5*z*z):H*(.16+.68*z);
+  const A=H*(step===0?0:rows===1?.17:pers?.005+.036*z:.028);
+  const curve=u=>{
+   const k=u*PI*4,ph=j*.51;
+   const shape=sin(k-graphTime+ph)+(step>1?amount.value/100*sin(k*2.7+1.4*graphTime-ph):0);
+   return base-shape*A;
+  };
+  c.beginPath();c.moveTo(0,curve(0));
+  for(let xx=2;xx<W+2;xx+=2)c.lineTo(xx,curve(xx/W));
+  c.globalAlpha=pers?.3+.6*z:realOpacity(j);c.stroke();
+  if(rows===1){c.lineTo(W,H);c.lineTo(0,H);c.globalAlpha=.085;c.fill()}
+  if(step===5){
+   c.fillStyle=rgb(colors[8]);c.globalAlpha=.6;
+   const u=.68+.04*sin(j+graphTime);
+   c.fillRect(W*u-W*.04,curve(u),W*(.05+.048*sin(j*.81+graphTime)),1+z*2)
+  }
+ }
+ c.globalAlpha=1;
+ function realOpacity(j){return rows===1?1:.35+.58*j/rows}
+}
+function readScroll(){
+ if(!reading)return;
+ const progress=clamp(scrollY/max(1,document.documentElement.scrollHeight-innerHeight));
+ $('#reader').style.setProperty('--read',progress*100+'%');
+ const page=$('#reader>section:not([hidden])'),links=page.querySelectorAll('.contents button');
+ let index=0;
+ const limit=innerWidth<901&&innerHeight>520?innerHeight*.68:innerHeight*.5;
+ page.querySelectorAll('h2').forEach((el,i)=>{if(el.getBoundingClientRect().top<limit)index=i});
+ if(progress>=.999)index=max(0,links.length-1);
+ links.forEach((el,i)=>el.classList.toggle('active',index===i));
+ if(current==='canvas-sea'){
+  const changed=step!==index;
+  step=max(0,min(index,6));
+  $('#counter').textContent=(step+1)+' / 7';
+  $('#caption').textContent=steps[step].querySelector('h2').textContent;
+  $('#experiment .adjust').hidden=step<2||step>5;
+  if(changed)chart();
+ }
+}
+addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',readScroll);
+document.querySelectorAll('.contents button').forEach(btn=>btn.onclick=()=>{
+ const heads=btn.closest('section').querySelectorAll('h2');
+ const target=heads[+btn.dataset.go];
+ const offset=current==='canvas-sea'?(innerWidth<901&&innerHeight>520?$('#experiment').offsetHeight+80:innerHeight*.22):90;
+ scrollTo({top:scrollY+target.getBoundingClientRect().top-offset,behavior:reduce.matches?'instant':'smooth'})
+});
+amount.oninput=()=>{$('output').textContent=amount.value+'%';lastChart=0;chart()};
 freeze.onclick=()=>{graphOn=!graphOn;sync()};
 function tick(now){
  if(!prev)prev=now;
- if(now-prev>=31){
+ if(now-prev>=15){
   const dt=min(75,now-prev)*.001;prev=now;
-  if(reading){graphTime+=dt;chart()}
+  if(reading){graphTime+=dt;lastChart=dt;if(step>0)chart()}
   else{
    if(playing)t+=dt;
    if(blend){
-    const u=smooth((now-blend.start)/1350);
-    compose(blend.from.map((v,i)=>v*(1-u)+blend.to[i]*u));
-    if(u===1)blend=null;
+    const u=smooth((now-blend.start)/1250);
+    compose(blend.from.map((v,i)=>v*(1-u)+blend.to[i]*u));if(u===1)blend=null;
    }else draw()
   }
  }
- frame=requestAnimationFrame(tick);
+ frame=requestAnimationFrame(tick)
 }
 function sync(){
- scheduleScroll();
- cancelAnimationFrame(frame);prev=0;
+ scheduleScroll();cancelAnimationFrame(frame);prev=0;
  toggle.classList.toggle('off',!playing);
  toggle.title=playing?'暂停动画':'播放动画';toggle.setAttribute('aria-label',toggle.title);
  freeze.textContent=graphOn?'暂停':'播放';
- if(!document.hidden&&(reading?graphOn:playing&&visible))frame=requestAnimationFrame(tick);
+ if(!document.hidden&&(reading?graphOn&&current==='canvas-sea':playing&&visible))frame=requestAnimationFrame(tick)
 }
 toggle.onclick=()=>{
  playing=!playing;
@@ -539,36 +846,46 @@ toggle.onclick=()=>{
 };
 reduce.onchange=()=>{playing=graphOn=!reduce.matches;if(!playing&&blend){compose(blend.to);blend=null}sync()};
 function clock(){
- if(!document.hidden&&mode==='auto'&&!blend&&target().some((v,i)=>v!==weights[i]))choose('auto');
+ if(!document.hidden&&mode==='auto'&&!blend&&target().some((v,i)=>v!==weights[i]))choose('auto')
 }
 setInterval(clock,30000);document.addEventListener('visibilitychange',()=>{clock();sync()});
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;sync()}).observe(air);
 new ResizeObserver(()=>{if(!reading&&(w!==land.clientWidth||h!==land.clientHeight))size()}).observe(land);
 new ResizeObserver(chart).observe(demo);
-let scrollTopSaved=0,opened=false;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-$('#post').addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey)opened=true});
-$('#back').onclick=()=>{
- if(opened)history.back();
- else{history.replaceState(null,'',location.href.split('#')[0]);route()}
-};
 function route(){
- const next=location.hash==='#canvas-sea';
- if(next===reading)return;
- if(next)scrollTopSaved=window.scrollY;
- reading=next;show(false);
+ const page=pages.find(p=>p.dataset.page===location.hash.slice(1));
+ if(!reading&&page){scrollTopSaved=scrollY;backLink=$('#notes a[href="'+location.hash+'"]')}
  if(blend){compose(blend.to);blend=null}
+ $('#home').classList.toggle('returned',reading&&!page);
+ reading=!!page;current=page?.dataset.page||'';show(false);
  $('#home').hidden=reading;$('#reader').hidden=!reading;
- document.title=reading?'用 Canvas 画一片会动的海 · Sounio':'Sounio';
+ pages.forEach(el=>el.hidden=el!==page);
+ document.title=page?page.querySelector('h1').textContent+' · Sounio':'Sounio';
  if(reading){
-  graphOn=playing;window.scrollTo(0,0);$('.copy h1').focus({preventScroll:true});chart()
+  graphOn=playing;step=0;graphTime=0;lastChart=0;window.scrollTo(0,0);
+  page.querySelector('h1').focus({preventScroll:true});
+  if(current==='galatea')speak(false);
+  readScroll();chart()
  }else{
-  opened=false;
   if(w!==land.clientWidth||h!==land.clientHeight)size();else draw();
-  window.scrollTo(0,scrollTopSaved);$('#post').focus({preventScroll:true})
+  window.scrollTo(0,scrollTopSaved);backLink?.focus({preventScroll:true})
  }
  sync()
 }
-window.addEventListener('hashchange',route);
-makePaper();updateChoice();size();route();sync();
+function navigate(hash){
+ const depth=history.state?.sounioDepth||0;
+ if(!hash&&depth>0){history.go(-depth);return}
+ if(hash)history.pushState({sounioDepth:reading&&!depth?0:depth+1},'',hash);
+ else history.replaceState(null,'',location.pathname+location.search);
+ route()
+}
+document.addEventListener('click',e=>{
+ if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const link=e.target.closest('a[href^="#"]');
+ if(link&&pages.some(p=>p.dataset.page===link.hash.slice(1))){e.preventDefault();navigate(link.hash)}
+ if(e.target.closest('[data-home]')){e.preventDefault();navigate('')}
+});
+addEventListener('hashchange',route);
+makePaper();updateChoice();size();route();
 </script></body></html>
