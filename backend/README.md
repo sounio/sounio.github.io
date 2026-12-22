@@ -14,12 +14,12 @@ Python 3.12 + SQLite，生产环境由 Caddy 终止 TLS。接口位于 /api/soun
 
 ```sh
 docker compose up -d --build --wait
-curl -fsS http://127.0.0.1:18731/api/sounio/v1/health
+curl -fsS http://127.0.0.1:8002/api/sounio/v1/health
 curl -fsS https://35-212-223-44.sslip.io/api/echo | docker compose exec -T api python migrate.py
 ```
 
 迁移只提取严格匹配的山海预设，可重复运行。原实验台只保留最近 20 条记录，之前已被挤出的记录无法从该接口恢复。切换网站后再运行一次以覆盖过渡期间的提交。SQLite 在 Docker 卷 sounio_scenes，更新时保留卷。卸载路由后用 `docker compose stop` 停止独立服务。
 
-在对应 HTTPS 站点的默认代理前添加 `reverse_proxy /api/sounio/v1/* 127.0.0.1:18731`，如使用 handle 分组则在默认组前添加匹配路径的 handle。修改前备份，先验证 Caddyfile 再重载。检查原 /health 和新 /api/sounio/v1/health。回退时先还原网站版本，再恢复 Caddy 原配置并重载。
+在对应 HTTPS 站点的默认代理前添加 `reverse_proxy /api/sounio/v1/* 127.0.0.1:8002`，如使用 handle 分组则在默认组前添加匹配路径的 handle。修改前备份，先验证 Caddyfile 再重载。检查原 /health 和新 /api/sounio/v1/health。回退时先还原网站版本，再恢复 Caddy 原配置并重载。
 
 iris.csv 与 press/src/lib/iris.csv 相同。数据来源为 [scikit-learn Iris](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/datasets/data/iris.csv)，参阅 [UCI Iris](https://doi.org/10.24432/C56C76)。

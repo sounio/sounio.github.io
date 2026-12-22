@@ -11,6 +11,26 @@ if(petals.length!==150)throw Error("Invalid Iris dataset")
 <label>花瓣宽<input type="range" min="0" max="2.6" step=".1" value="1.6"/><output></output></label>
 <figcaption aria-live="polite"></figcaption>
 </figure>
+<section class="validation" aria-label="近邻分类实验">
+ <h3>换一批邻居，判断会变吗？</h3>
+ <div class="tools">
+  <label>近邻数 <select>{[1,3,5,7,11,15].map(k=><option value={k} selected={k===5}>{k}</option>)}</select></label>
+  <button type="button">在云端验证 ↗</button>
+ </div>
+ <div role="status"></div>
+ <small>只发送花瓣长、宽和近邻数。服务器会预测图中这朵花，再给出留一法成绩。每次从 150 朵真花里拿出一朵，用其余 149 朵判断它的品种。</small>
+</section>
+<style>
+.validation{margin:-12px 0 38px}
+.validation h3{font:21px/1.6 var(--book);margin:0}
+.tools,.tools label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tools{gap:24px;margin:12px 0;font:15px/1.5 var(--book)}
+.tools select,.tools button{min-height:44px;color:var(--link);font:inherit;cursor:pointer;border:none;border-bottom:1px solid currentColor;background:transparent}
+.tools select{padding:0 8px;color:var(--ink);background:var(--paper)}
+.tools button:disabled{opacity:.6}
+.validation [role=status]:not(:empty){font:18px/1.75 var(--book);margin:12px 0}
+.validation small{display:block;font-size:14px;line-height:1.8;color:var(--muted)}
+</style>
 <script>
 const lab=document.querySelector('.iris') as HTMLElement
 const data=JSON.parse(lab.dataset.petals!)
@@ -18,7 +38,43 @@ const svg=lab.querySelector('svg')!
 const [len,wid]=lab.querySelectorAll('input')
 const names=['山鸢尾','变色鸢尾','维吉尼亚鸢尾']
 const x=(v:number)=>33+(v-.5)*49,y=(v:number)=>188-v*65
+const validation=document.querySelector('.validation')!
+const select=validation.querySelector('select')!
+const run=validation.querySelector('button')!
+const status=validation.querySelector<HTMLElement>('[role=status]')!
+let active:AbortController | undefined
+function clearResult(){
+ active?.abort()
+ active=undefined
+ run.disabled=false
+ status.textContent=''
+}
+select.onchange=clearResult
+run.onclick=async()=>{
+ const k=Number(select.value)
+ const controller=active=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),15000)
+ run.disabled=true
+ status.textContent='正在验证…'
+ try{
+  const api=document.querySelector<HTMLMetaElement>('meta[name=sounio-api]')!.content
+  const res=await fetch(api+'/iris',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+   headers:{'Content-Type':'application/json'},signal:controller.signal,
+   body:JSON.stringify({length:Number(len.value),width:Number(wid.value),k})})
+  if(!res.ok)throw Error(String(res.status))
+  const data=await res.json()
+  if(active!==controller)return
+  if(data.k!==k||data.total!==150||!names[data.label]||!Array.isArray(data.votes))throw Error()
+  status.textContent='云端判断为'+names[data.label]+'，获 '+data.votes[data.label]+' / '+k+' 票。取 '+k+' 个近邻时，留一法答对 '+data.correct+' / 150 朵，准确率 '+Number((100*data.correct/150).toFixed(1))+'%。'
+ }catch(e){
+  if(active===controller)status.textContent=e instanceof Error&&e.message==='429'?'请求较多，请稍后再试。':'暂时连不上云端。上方的五近邻实验仍可使用。'
+ }finally{
+  clearTimeout(timer)
+  if(active===controller){active=undefined;run.disabled=false}
+ }
+}
 function update(){
+ clearResult()
  const L=Number(len.value),W=Number(wid.value)
  for(const input of [len,wid])input.nextElementSibling!.textContent=(+input.value).toFixed(1)+' cm'
  const length=32*L, width=32*W
@@ -27,7 +83,7 @@ function update(){
  for(let i=-5;i<=5;i++)veins+='<path d="M0 0 C35 '+i+' 51 '+(i*9)+' 94 '+(i*5)+'"/>'
  const petal=lab.querySelector('#petal')!
  petal.innerHTML='<g transform="translate('+offset+' 47)"><g transform="scale('+(length/100)+' '+(width/100)+')" stroke="var(--warm)" fill="none"><path d="M0 0 C24 -11 41 -50 74 -50 C92 -50 100 -32 100 0 C100 32 92 50 74 50 C41 50 24 11 0 0" fill="var(--warm)" fill-opacity=".12"/>'+veins+'</g><path stroke="var(--muted)" stroke-width=".75" fill="none" d="M0 46v7m0 -3h'+length+'m0 -4v7 M'+(length+8)+' '+(-half)+'h7m-3 0v'+width+'m-4 0h7"/></g><text x="10" y="53">花瓣</text><text x="294" y="53">宽 '+W.toFixed(1)+'</text><text x="294" y="101">长 '+L.toFixed(1)+'</text>'
- const ranked=data.map(([a,b,c])=>({a,b,c,d:Math.hypot(L-a,W-b)})).sort((a,b)=>a.d-b.d)
+ const ranked=data.map(([a,b,c])=>({a,b,c,d:Math.round(10*(L-a))**2+Math.round(10*(W-b))**2})).sort((a,b)=>a.d-b.d)
  const votes=[0,0,0]
  ranked.slice(0,5).forEach(p=>votes[p.c]++)
  const win=ranked.find(p=>votes[p.c]===Math.max(...votes)).c

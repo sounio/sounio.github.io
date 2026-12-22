@@ -50,6 +50,6 @@ npm run preview
 
 首页时钟可以选择清晨、白天、黄昏、深夜和四种配色。分享链接用 phase、palette、rain 三个参数还原预设，切换回「跟随本地时间」即可恢复自动变化。公开链接示例为 [朱红与群青的黄昏](https://sounio.github.io/?phase=dusk&palette=cobalt&rain=0)。
 
-画册由 src/Album.astro 和 public/album.js 实现，点击时钟菜单或页脚的「云端画册」时才访问实验台的 /api/echo。GET 读取最近记录，POST 只发送固定格式的公开场景参数。画面在浏览器重新绘制，不上传截图。相同预设在列表中合并显示。接口与实验台共用最近 20 条记录，没有用户账户和长期存档。链接可独立于记录使用。
+画册由 src/Album.astro 和 public/album.js 实现。点击时钟菜单或页脚的「云端画册」时才读取专用 API 的 /album，保存时仅发送时段、配色和晴雨。所有访客共用 32 种预设，数据库按组合去重。画面在浏览器重新绘制，不上传截图。鸢尾花文章由 src/Iris.astro 实现，仅在点击云端验证时向 /iris 发送两项尺寸和近邻数。
 
-如果主机暂时不可用，仍可看文章、切换日夜和复制链接。提交超时请先刷新核对，页面不会自动重复写入。跨域访问需要后端允许 https://sounio.github.io，主机地址变动时请一并更新 Top.astro 的实验台链接和 album.js 的接口地址。离线版和本地预览默认未获跨域授权。
+如果主机暂时不可用，仍可看文章、切换日夜、复制链接和拖动花瓣。提交超时请先刷新核对。预览时可设置 PUBLIC_SOUNIO_API 为本地服务的完整根地址（含 /api/sounio/v1，无尾斜线），同时在 API 端配置 SITE_ORIGIN。生产地址变动时一并更新 Layout.astro 和 Top.astro。详见 [后端部署](../backend/README.md)。

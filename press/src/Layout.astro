@@ -10,6 +10,7 @@ const canonical=origin+(item?.url||'/')
 <head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title}</title>
+<meta name="sounio-api" content={import.meta.env.PUBLIC_SOUNIO_API || 'https://35-212-223-44.sslip.io/api/sounio/v1'}/>
 <meta name="description" content={desc}/><link rel="canonical" href={canonical}/>
 <meta property="og:type" content={item?'article':'website'}/><meta property="og:title" content={title}/><meta property="og:description" content={desc}/><meta property="og:url" content={canonical}/>
 <meta property="og:image" content={origin+'/covers/'+(item?.id||'index')+'.jpg'}/>

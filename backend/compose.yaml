@@ -3,7 +3,7 @@ services:
   api:
     build: .
     restart: unless-stopped
-    ports: ["127.0.0.1:18731:8080"]
+    ports: ["127.0.0.1:8002:8080"]
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
