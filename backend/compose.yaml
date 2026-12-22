@@ -1,0 +1,21 @@
+name: sounio
+services:
+  api:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:18731:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 32
+    mem_limit: 80m
+    cpus: 0.45
+    volumes: ["scenes:/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/sounio/v1/health',timeout=3)"]
+      interval: 30s
+      start_period: 10s
+      timeout: 5s
+      retries: 3
+volumes:
+  scenes:
