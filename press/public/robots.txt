@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sounio.github.io/sitemap.xml

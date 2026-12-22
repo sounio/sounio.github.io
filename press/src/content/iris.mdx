@@ -1,0 +1,62 @@
+---
+title: 从一朵鸢尾花开始
+kind: 文章
+date: "2026-12-22"
+tag: 机器学习
+intro: 假如只知道一片花瓣的长度和宽度，能猜出它属于哪种鸢尾吗？把花瓣放到另外 150 朵花中间，看看离它最近的五朵。
+plate: iris
+---
+
+import Iris from "../Iris.astro"
+
+## 量一片花瓣
+
+把花瓣从基部到尖端的距离记作长度，再量最宽处。下面每个点都对应一朵真实的鸢尾。越往右，花瓣越长。越往上，花瓣越宽。
+
+拖动空心圆，或用滑杆改变这朵假想的花。下方的花瓣示意图会跟着变化，长宽单位都是厘米。先把它放在左下角，再移到右上方两群花交叠的地方。
+
+<Iris />
+
+## 边界上的花
+
+给定一个位置，计算它和每个样本的直线距离。最近的五朵各投一票，票数最多的种类胜出。若票数相同，优先采用更近的样本所属的种类。这里两个坐标都按厘米直接计算，票数只表示邻居的组成。
+
+试试只改变一毫米。挤在一起的两类花，可能因为第五个邻居换了，判断就跟着改变。
+
+散点取自 [scikit-learn 的鸢尾花数据集](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_iris.html)，三个种各 50 朵。图中只用了花瓣的两项测量，原始记录还包括花萼的长与宽。
+
+## 两道相似的题
+
+鸢尾花和加州房价看起来相隔很远，却正好能练习两种不同的预测。前者在几个品种之间做选择，后者要给出一个连续的数值。
+
+把品种写成 0、1、2，并不会让品种之间产生距离。把品种 0 认成品种 2，也没有理由比认成品种 1 严重一倍。
+
+## 先留出一份答案
+
+如果先让模型见过每一朵花，再把这些花交给它辨认，分数就很难回答一个真正有用的问题。明天拿来一朵没见过的花，结果会怎样？
+
+下面改用全部四项测量和逻辑回归，看看怎样在未见过的数据上检验一个模型。先留出五分之一的数据。标准化用到的均值和方差，只从剩下的训练样本计算。
+
+```python
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, stratify=y, random_state=42
+)
+model = make_pipeline(StandardScaler(), LogisticRegression())
+model.fit(X_train, y_train)
+print(model.score(X_test, y_test))
+```
+
+## 下一步看错题
+
+测试集里只有三十朵花。一朵花的判断发生变化，准确率就会变化约 3.3 个百分点。这样的分数值得和具体错题一起看。
+
+可以把预测错误的花瓣长度和宽度标出来，看看它们是否集中在两个品种交界的地方。换成房价回归时，错了多少就变得重要了。两次预测都偏高，偏一万和偏十万的代价显然不同。
+
+[打开 LLM-SFT 练习仓库 ↗](https://github.com/sounio/LLM-SFT)

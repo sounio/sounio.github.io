@@ -1,0 +1,22 @@
+---
+import Layout from '../Layout.astro'
+import {entries,posts} from '../lib/library.js'
+export function getStaticPaths(){return entries.map(p=>({params:{path:p.url.slice(1,-1)},props:{id:p.id}}))}
+const item=entries.find(p=>p.id===Astro.props.id)
+const {id,Content,title,heads,date,intro,tag,plate}=item
+const next=posts.find(p=>p.id===({'canvas-sea':'tidelines-notes','tidelines-notes':'canvas-sea',galatea:'iris',iris:'galatea'})[id])||posts.find(p=>p!==item)
+---
+<Layout item={item}>
+<article id="reader"><div class="bar"><a id="back" href="/#notes">←　返回目录</a><a href="/">Sounio</a></div>
+<section data-page={id}>
+<div class="lead">
+<div><p><time datetime={date}>{date.replaceAll('-','.')}</time>{tag}</p><h1 style={'view-transition-name:head-'+id}>{title}</h1><div class="intro">{intro}</div></div>
+{plate&&<img class="plate" src={'/plates/'+plate+'.webp'} alt="" width="260" height="260"/>}</div>
+{heads.length>1&&<div class="contents">{heads.map((h,i)=><a href={'#'+h.slug} data-go={i}>{h.text}</a>)}</div>}
+{id==='canvas-sea'?<div class="landbook">
+<figure id="experiment"><canvas id="demo" role="img" aria-label="由水平线逐步生成海面"></canvas><figcaption><span id="counter"></span><span id="caption"></span><button id="freeze">暂停</button></figcaption><div class="adjust" hidden><label for="amount">短波振幅</label><input id="amount" type="range" min="0" max="100" value="36"/><output for="amount">36%</output></div></figure>
+<div><Content/></div></div>:<div class="story"><Content/></div>}
+<div class="end"><a href="/#notes">←　返回目录</a>{next&&<a href={next.url}>{next.title}　→</a>}</div>
+</section></article>
+<noscript><style is:inline>.lab,#experiment{display:none}.landbook{display:block}.step{min-height:auto}</style></noscript>
+</Layout>

@@ -1,0 +1,14 @@
+---
+import Wordmark from './Wordmark.astro'
+---
+<header>
+<canvas aria-hidden="true" id="land"></canvas><canvas aria-hidden="true" id="air"></canvas><div id="skyTouch" aria-hidden="true"></div>
+<div class="wrap">
+<nav aria-label="按内容浏览"><button aria-pressed="true">首页</button><button aria-pressed="false">文章</button><button aria-pressed="false">作品</button><a href="/about/">关于</a><button id="find" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg></button><div class="choice">
+<button id="phase" aria-expanded="false" aria-controls="periods" title="切换时段"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" aria-hidden="true"><g id="symbol"></g></svg></button>
+<div id="periods" hidden>
+<button data-id="auto">跟随本地时间</button>
+<button data-id="dawn">清晨</button><button data-id="day">白天</button>
+<button data-id="dusk">黄昏</button><button data-id="night">深夜</button><button id="rain" aria-pressed="false">细雨</button>
+</div></div><button id="toggle" aria-label="暂停动画"></button></nav>
+<h1 aria-label="Sounio"><Wordmark /></h1><a id="seaLink" href="/writing/canvas-sea/">这片海是怎么画的？ ↗</a></div></header>

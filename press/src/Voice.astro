@@ -1,0 +1,35 @@
+<figure class="lab talk">
+<div class="key"><span>说话者</span><span>助手</span><span>两人同时开口</span></div>
+<svg viewBox="0 0 600 130" id="sound" role="img" aria-label="两行依次显示人的说话声和助手的回答，阴影表示重叠时段"></svg>
+<label>插话时刻<input type="range" min="1200" max="4300" step="50" value="2450"/><output></output></label>
+<label>检测延迟<input type="range" min="0" max="500" step="10" value="120"/><output></output></label>
+<label>播放缓冲<input type="range" min="0" max="600" step="10" value="200"/><output></output></label>
+<figcaption aria-live="polite"></figcaption>
+<button>重播时序</button><small>无声模拟，不使用麦克风。参数为示例值。</small>
+</figure>
+<script>
+const lab=document.querySelector('.talk')!
+const svg=lab.querySelector('svg')!
+const inputs=[...lab.querySelectorAll('input')]
+const btn=lab.querySelector('button')!
+let replay:Animation|undefined
+function update(){
+ replay?.cancel()
+ const [start,lag,buffer]=inputs.map(el=>{el.nextElementSibling!.textContent=el.value+' ms';return +el.value})
+ const end=start+lag+buffer
+ let h='<rect x="'+start/10+'" width="'+(end-start)/10+'" height="130" fill="var(--warm)" opacity=".2"/><path d="M'+start/10+' 0v130 M'+end/10+' 0v130" stroke="var(--link)" stroke-width="1.1" stroke-dasharray="4 4"/>'
+ for(let row=0;row<2;row++){
+  let d=''
+  for(let x=0;x<600;x+=3){
+   const t=x*10,active=row?t>970&&t<end:t<795||(t>=start&&t<start+1150)
+   const a=active?3+24*Math.abs(Math.sin(x*.1)*Math.cos(x*.71+row)):.6
+   d+='M'+x+' '+(33+row*65-a)+'v'+a*2
+  }
+  h+='<path stroke="'+(row?'var(--warm)':'var(--ink)')+'" stroke-width="2" d="'+d+'"/>'
+ }
+ svg.innerHTML=h
+ lab.querySelector('figcaption')!.textContent='从开口到助手停下，共 '+(end-start)+' 毫秒。'
+}
+inputs.forEach(el=>el.oninput=update);update()
+btn.onclick=()=>{update();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)replay=svg.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:6000,easing:'linear'})}
+</script>

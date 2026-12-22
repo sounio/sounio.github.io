@@ -1,0 +1,51 @@
+---
+import csv from './lib/iris.csv?raw'
+const petals=csv.trim().split(/\r?\n/).slice(1).map(row=>row.split(',').slice(2).map(Number))
+if(petals.length!==150)throw Error("Invalid Iris dataset")
+---
+<figure class="lab iris" data-petals={JSON.stringify(petals)}>
+<div class="key"><span>● 山鸢尾</span><span>▲ 变色鸢尾</span><span>■ 维吉尼亚鸢尾</span></div>
+<svg viewBox="0 0 370 218" id="plot" role="img" aria-label="花瓣长度与宽度散点图，可使用下方的滑杆移动假想样本"></svg>
+<svg viewBox="0 0 370 111" id="petal" role="img" aria-label="跟随样本尺寸变化的花瓣长宽示意图"></svg>
+<label>花瓣长<input type="range" min="0.5" max="7" step=".1" value="4.9"/><output></output></label>
+<label>花瓣宽<input type="range" min="0" max="2.6" step=".1" value="1.6"/><output></output></label>
+<figcaption aria-live="polite"></figcaption>
+</figure>
+<script>
+const lab=document.querySelector('.iris') as HTMLElement
+const data=JSON.parse(lab.dataset.petals!)
+const svg=lab.querySelector('svg')!
+const [len,wid]=lab.querySelectorAll('input')
+const names=['山鸢尾','变色鸢尾','维吉尼亚鸢尾']
+const x=(v:number)=>33+(v-.5)*49,y=(v:number)=>188-v*65
+function update(){
+ const L=Number(len.value),W=Number(wid.value)
+ for(const input of [len,wid])input.nextElementSibling!.textContent=(+input.value).toFixed(1)+' cm'
+ const length=32*L, width=32*W
+ const offset=166-length/2, half=width/2
+ let veins=''
+ for(let i=-5;i<=5;i++)veins+='<path d="M0 0 C35 '+i+' 51 '+(i*9)+' 94 '+(i*5)+'"/>'
+ const petal=lab.querySelector('#petal')!
+ petal.innerHTML='<g transform="translate('+offset+' 47)"><g transform="scale('+(length/100)+' '+(width/100)+')" stroke="var(--warm)" fill="none"><path d="M0 0 C24 -11 41 -50 74 -50 C92 -50 100 -32 100 0 C100 32 92 50 74 50 C41 50 24 11 0 0" fill="var(--warm)" fill-opacity=".12"/>'+veins+'</g><path stroke="var(--muted)" stroke-width=".75" fill="none" d="M0 46v7m0 -3h'+length+'m0 -4v7 M'+(length+8)+' '+(-half)+'h7m-3 0v'+width+'m-4 0h7"/></g><text x="10" y="53">花瓣</text><text x="294" y="53">宽 '+W.toFixed(1)+'</text><text x="294" y="101">长 '+L.toFixed(1)+'</text>'
+ const ranked=data.map(([a,b,c])=>({a,b,c,d:Math.hypot(L-a,W-b)})).sort((a,b)=>a.d-b.d)
+ const votes=[0,0,0]
+ ranked.slice(0,5).forEach(p=>votes[p.c]++)
+ const win=ranked.find(p=>votes[p.c]===Math.max(...votes)).c
+ lab.querySelector('figcaption')!.textContent='五个近邻中，'+votes[win]+' 个是'+names[win]+'。判断为'+names[win]+'。'
+ let h=''
+ for(const v of [0,1,2])h+='<path d="M33 '+y(v)+'h319" stroke="var(--rule)"/><text x="11" y="'+(y(v)+4)+'">'+v+'</text>'
+ for(let i=1;i<=7;i++)h+='<text x="'+(x(i)-3)+'" y="206">'+i+'</text>'
+ h+='<text x="9" y="16">宽</text><text x="325" y="206">长</text>'
+ ranked.reverse().forEach(({a,b,c},i)=>{
+  h+='<g transform="translate('+x(a)+' '+y(b)+')" class="ink'+c+'">'+(i>=145?'<circle r="6.5" fill="none" stroke="var(--ink)" stroke-width=".8"/>':'')+'<path opacity=".78" d="'+['M-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0','M0 -3.7L3.6 3H-3.6Z','M-3 -3h6v6h-6Z'][c]+'"/></g>'
+ })
+ svg.innerHTML=h+'<circle cx="'+x(L)+'" cy="'+y(W)+'" r="9" fill="var(--paper)" fill-opacity=".55" stroke="var(--ink)" stroke-width="2"/><circle cx="'+x(L)+'" cy="'+y(W)+'" r="2"/>'
+}
+function move(e:PointerEvent){
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM()!.inverse())
+ len.value=String(.5+(p.x-33)/49);wid.value=String((188-p.y)/65);update()
+}
+svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);move(e)}
+svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))move(e)}
+len.oninput=wid.oninput=update;update()
+</script>
